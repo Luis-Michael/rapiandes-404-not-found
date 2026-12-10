@@ -1,0 +1,88 @@
+{
+  "origen": {
+    "nombre": "Plaza Foch",
+    "lat": -0.2028979,
+    "lon": -78.4910542
+  },
+  "pedidos": [
+    {
+      "codigo": "RA-2041",
+      "recogida": {
+        "nombre": "Los Motes De La Cordero",
+        "lat": -0.200654,
+        "lon": -78.492491
+      },
+      "entrega": {
+        "nombre": "Av. Amazonas y Av. Colón",
+        "lat": -0.2002464,
+        "lon": -78.4909987
+      },
+      "tipo": "caliente",
+      "listo_min": 7
+    },
+    {
+      "codigo": "RA-2042",
+      "recogida": {
+        "nombre": "Pizza Planet",
+        "lat": -0.207944,
+        "lon": -78.491485
+      },
+      "entrega": {
+        "nombre": "Av. 6 de Diciembre y Av. Eloy Alfaro",
+        "lat": -0.1868714,
+        "lon": -78.479608
+      },
+      "tipo": "caliente",
+      "listo_min": 0
+    },
+    {
+      "codigo": "RA-2043",
+      "recogida": {
+        "nombre": "Crepes & Waffles",
+        "lat": -0.197866,
+        "lon": -78.488435
+      },
+      "entrega": {
+        "nombre": "Av. República de El Salvador y Portugal",
+        "lat": -0.1818299,
+        "lon": -78.4802248
+      },
+      "tipo": "helada",
+      "listo_min": 0
+    },
+    {
+      "codigo": "RA-2044",
+      "recogida": {
+        "nombre": "El Hornero",
+        "lat": -0.202216,
+        "lon": -78.494401
+      },
+      "entrega": {
+        "nombre": "Av. Shyris y Naciones Unidas",
+        "lat": -0.1768358,
+        "lon": -78.4809463
+      },
+      "tipo": "caliente",
+      "listo_min": 0
+    },
+    {
+      "codigo": "RA-2045",
+      "recogida": {
+        "nombre": "Los Ceviches De La 10",
+        "lat": -0.204025,
+        "lon": -78.498139
+      },
+      "entrega": {
+        "nombre": "Av. Orellana y Av. 12 de Octubre",
+        "lat": -0.202348,
+        "lon": -78.4811752
+      },
+      "tipo": "fria",
+      "listo_min": 0
+    }
+  ],
+  "vehiculo": "moto",
+  "hora_inicio": "12:45",
+  "fecha": "2026-12-15",
+  "compartimentos_separados": true
+}

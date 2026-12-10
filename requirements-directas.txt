@@ -1,0 +1,15 @@
+langchain
+langchain-google-genai
+langchain-chroma
+chromadb
+osmnx
+networkx
+folium
+pillow
+streamlit
+streamlit-folium
+python-dotenv
+pydantic
+pytest
+filelock
+scikit-learn

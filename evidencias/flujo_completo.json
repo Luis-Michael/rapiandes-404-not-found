@@ -1,0 +1,106 @@
+{
+  "casos": [
+    {
+      "caso": "sin_evidencia_corregido",
+      "pregunta": "¿Cuánto cobra el restaurante por el envío?",
+      "respuesta": "No tengo esa información.",
+      "tools": [
+        {
+          "herramienta": "consultar_normativa",
+          "resultado": "No tengo esa información."
+        }
+      ]
+    },
+    {
+      "caso": "cobertura_corregida",
+      "pregunta": "¿Puedo entregar en Cumbayá según la política?",
+      "respuesta": "Fuera de cobertura. No se puede asignar esta entrega. Fuente: 01_Politicas_Plataforma_RapiAndes.txt, sección 2. 2. ZONA DE COBERTURA\nLa plataforma opera en las parroquias Mariscal Sucre, Iñaquito, Belisario Quevedo y Rumipamba. Un pedido con recogida o entrega fuera de esas parroquias no puede asignarse.",
+      "tools": [
+        {
+          "herramienta": "verificar_cobertura",
+          "resultado": "Fuera de cobertura. No se puede asignar esta entrega. Fuente: 01_Politicas_Plataforma_RapiAndes.txt, sección 2. 2. ZONA DE COBERTURA\nLa plataforma opera en las parroquias Mariscal Sucre, Iñaquito, Belisario Quevedo y Rumipamba. Un pedido con recogida o entrega fuera de esas parroquias no puede asignarse."
+        }
+      ]
+    },
+    {
+      "caso": "imagen_a_mapa",
+      "pregunta": "Planifica con las herramientas el escenario confirmado. Lee los datos de la comanda que acabo de subir usando consultar_comanda.\nEstoy en Plaza Foch, moto, fecha 2026-12-15, hora_inicio 12:45, compartimentos separados confirmados.\nRA-2041 está lista a las 12:52, así que listo_min=7. La dirección y el restaurante están en la imagen.\nAdemás RA-2042 Pizza Planet, caliente, listo_min=0, entrega Av. 6 de Diciembre y Av. Eloy Alfaro;\nRA-2043 Crepes & Waffles, helada, listo_min=0, entrega Av. República de El Salvador y Portugal;\nRA-2044 El Hornero, caliente, listo_min=0, entrega Av. Shyris y Naciones Unidas;\nRA-2045 Los Ceviches De La 10, fria, listo_min=0, entrega Av. Orellana y Av. 12 de Octubre.\nSon datos ficticios de demostración confirmados. Resuelve cada restaurante y dirección con herramientas y calcula la ruta; aún no la registres.",
+      "respuesta": "He procesado la información de la comanda y los restaurantes. La ruta ha sido calculada exitosamente.\n\n**ID de ruta:** RUTA-1DEC69DAEFE8\n**Resumen (algoritmo exacto):**\n*   **Orden:** R1 (Recogida RA-2041) -> E1 (Entrega RA-2041) -> R5 (Recogida RA-2045) -> R2 (Recogida RA-2042) -> E5 (Entrega RA-2045) -> R4 (Recogida RA-2044) -> R3 (Recogida RA-2043) -> E2 (Entrega RA-2042) -> E3 (Entrega RA-2043) -> E4 (Entrega RA-2044).\n*   **Distancia:** 10.71 km\n*   **Tiempo estimado:** 65.30 minutos\n*   **Pago:** 12.69 USD\n\nLa ruta está lista para ser registrada. Si deseas proceder, por favor indícame el nombre del repartidor.",
+      "tools": [
+        {
+          "herramienta": "consultar_comanda",
+          "resultado": "{\"codigo\": \"RA-2041\", \"restaurante\": \"Los Motes De La Cordero\", \"tipo\": \"CALIENTE\", \"preparacion_min\": 12, \"hora_comanda\": \"12:40\", \"fecha\": \"15/12/2026\", \"direccion_entrega\": \"Av. Amazonas y Av. Colón, Edificio de oficinas, piso 4\", \"referencia\": \"esquina, junto a la farmacia\", \"telefono\": \"09X XXX XXXX\", \"legible\": true, \"observaciones\": \"El número de teléfono es ficticio.\"}"
+        },
+        {
+          "herramienta": "geocodificar_direccion",
+          "resultado": "{\"candidatos\": [{\"nombre\": \"Plaza Foch\", \"lat\": -0.2028979, \"lon\": -78.4910542, \"nodo_osm\": 4679496590, \"nodos_candidatos\": [4679496590], \"aproximado\": false, \"fuente\": \"Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle\"}], \"requiere_confirmacion\": false, \"fuente\": \"Catálogo verificado sobre grafo OSM\"}"
+        },
+        {
+          "herramienta": "buscar_restaurante",
+          "resultado": "{\"candidatos\": [{\"id\": \"RES-031\", \"nombre\": \"Pizza Planet\", \"lat\": -0.207944, \"lon\": -78.491485, \"parroquia\": \"Mariscal Sucre\", \"direccion\": \"JERONIMO CARRION E10-24 JOSE TAMAYO\"}], \"requiere_aclaracion\": false, \"criterio\": \"Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad.\"}"
+        },
+        {
+          "herramienta": "buscar_restaurante",
+          "resultado": "{\"candidatos\": [{\"id\": \"RES-018\", \"nombre\": \"Crepes & Waffles\", \"lat\": -0.197866, \"lon\": -78.488435, \"parroquia\": \"Mariscal Sucre\", \"direccion\": \"LA RABIDA N26-249 AV. ORELLANA\"}], \"requiere_aclaracion\": false, \"criterio\": \"Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad.\"}"
+        },
+        {
+          "herramienta": "buscar_restaurante",
+          "resultado": "{\"candidatos\": [{\"id\": \"RES-022\", \"nombre\": \"El Hornero\", \"lat\": -0.202216, \"lon\": -78.494401, \"parroquia\": \"Mariscal Sucre\", \"direccion\": \"VEINTIMILLA E4-66 AV. AMAZONAS\"}], \"requiere_aclaracion\": false, \"criterio\": \"Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad.\"}"
+        },
+        {
+          "herramienta": "buscar_restaurante",
+          "resultado": "{\"candidatos\": [{\"id\": \"RES-028\", \"nombre\": \"Los Ceviches De La 10\", \"lat\": -0.204025, \"lon\": -78.498139, \"parroquia\": \"Mariscal Sucre\", \"direccion\": \"AV. 10 DE AGOSTO N21-102 SAN GREGORIO\"}], \"requiere_aclaracion\": false, \"criterio\": \"Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad.\"}"
+        },
+        {
+          "herramienta": "geocodificar_direccion",
+          "resultado": "{\"candidatos\": [{\"nombre\": \"Av. 6 de Diciembre y Av. Eloy Alfaro\", \"lat\": -0.1868714, \"lon\": -78.479608, \"nodo_osm\": 2817313594, \"nodos_candidatos\": [2817313594, 2817313595, 2817313596, 2817313597], \"aproximado\": false, \"fuente\": \"Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle\"}], \"requiere_confirmacion\": false, \"fuente\": \"Catálogo verificado sobre grafo OSM\"}"
+        },
+        {
+          "herramienta": "geocodificar_direccion",
+          "resultado": "{\"candidatos\": [{\"nombre\": \"Av. República de El Salvador y Portugal\", \"lat\": -0.1818299, \"lon\": -78.4802248, \"nodo_osm\": 264968243, \"nodos_candidatos\": [264968243, 264968246, 3363519777, 3363519778], \"aproximado\": false, \"fuente\": \"Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle\"}], \"requiere_confirmacion\": false, \"fuente\": \"Catálogo verificado sobre grafo OSM\"}"
+        },
+        {
+          "herramienta": "geocodificar_direccion",
+          "resultado": "{\"candidatos\": [{\"nombre\": \"Av. Shyris y Naciones Unidas\", \"lat\": -0.1768358, \"lon\": -78.4809463, \"nodo_osm\": 267187127, \"nodos_candidatos\": [267187127, 588152914, 3578687742, 4022835198], \"aproximado\": false, \"fuente\": \"Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle\"}], \"requiere_confirmacion\": false, \"fuente\": \"Catálogo verificado sobre grafo OSM\"}"
+        },
+        {
+          "herramienta": "geocodificar_direccion",
+          "resultado": "{\"candidatos\": [{\"nombre\": \"Av. Orellana y Av. 12 de Octubre\", \"lat\": -0.202348, \"lon\": -78.4811752, \"nodo_osm\": 2483734989, \"nodos_candidatos\": [2483734989], \"aproximado\": true, \"fuente\": \"Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle\"}], \"requiere_confirmacion\": false, \"fuente\": \"Catálogo verificado sobre grafo OSM\"}"
+        },
+        {
+          "herramienta": "buscar_restaurante",
+          "resultado": "{\"candidatos\": [{\"id\": \"RES-030\", \"nombre\": \"Los Motes De La Cordero\", \"lat\": -0.200654, \"lon\": -78.492491, \"parroquia\": \"Mariscal Sucre\", \"direccion\": \"LUIS CORDERO E4-200 MARISCAL FOCH\"}], \"requiere_aclaracion\": false, \"criterio\": \"Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad.\"}"
+        },
+        {
+          "herramienta": "geocodificar_direccion",
+          "resultado": "{\"candidatos\": [{\"nombre\": \"Av. Amazonas y Av. Colón\", \"lat\": -0.2002464, \"lon\": -78.4909987, \"nodo_osm\": 264270346, \"nodos_candidatos\": [264270346, 264270354], \"aproximado\": false, \"fuente\": \"Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle\"}], \"requiere_confirmacion\": false, \"fuente\": \"Catálogo verificado sobre grafo OSM\"}"
+        },
+        {
+          "herramienta": "calcular_ruta",
+          "resultado": "{\"ok\": false, \"error\": \"10 validation errors for Solicitud\\npedidos.0.recogida.nombre\\n  Field required [type=missing, input_value={'lat': -0.200654, 'lon': -78.492491}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.0.entrega.nombre\\n  Field required [type=missing, input_value={'lon': -78.4909987, 'lat': -0.2002464}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.1.recogida.nombre\\n  Field required [type=missing, input_value={'lat': -0.207944, 'lon': -78.491485}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.1.entrega.nombre\\n  Field required [type=missing, input_value={'lat': -0.1868714, 'lon': -78.479608}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.2.recogida.nombre\\n  Field required [type=missing, input_value={'lat': -0.197866, 'lon': -78.488435}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.2.entrega.nombre\\n  Field required [type=missing, input_value={'lon': -78.4802248, 'lat': -0.1818299}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.3.recogida.nombre\\n  Field required [type=missing, input_value={'lon': -78.494401, 'lat': -0.202216}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.3.entrega.nombre\\n  Field required [type=missing, input_value={'lon': -78.4809463, 'lat': -0.1768358}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.4.recogida.nombre\\n  Field required [type=missing, input_value={'lat': -0.204025, 'lon': -78.498139}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\\npedidos.4.entrega.nombre\\n  Field required [type=missing, input_value={'lon': -78.4811752, 'lat': -0.202348}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\"}"
+        },
+        {
+          "herramienta": "calcular_ruta",
+          "resultado": "{\"solicitud\": {\"origen\": {\"nombre\": \"Plaza Foch\", \"lat\": -0.2028979, \"lon\": -78.4910542}, \"pedidos\": [{\"codigo\": \"RA-2041\", \"recogida\": {\"nombre\": \"Los Motes De La Cordero\", \"lat\": -0.200654, \"lon\": -78.492491}, \"entrega\": {\"nombre\": \"Av. Amazonas y Av. Colón\", \"lat\": -0.2002464, \"lon\": -78.4909987}, \"tipo\": \"caliente\", \"listo_min\": 7.0}, {\"codigo\": \"RA-2042\", \"recogida\": {\"nombre\": \"Pizza Planet\", \"lat\": -0.207944, \"lon\": -78.491485}, \"entrega\": {\"nombre\": \"Av. 6 de Diciembre y Av. Eloy Alfaro\", \"lat\": -0.1868714, \"lon\": -78.479608}, \"tipo\": \"caliente\", \"listo_min\": 0.0}, {\"codigo\": \"RA-2043\", \"recogida\": {\"nombre\": \"Crepes & Waffles\", \"lat\": -0.197866, \"lon\": -78.488435}, \"entrega\": {\"nombre\": \"Av. República de El Salvador y Portugal\", \"lat\": -0.1818299, \"lon\": -78.4802248}, \"tipo\": \"helada\", \"listo_min\": 0.0}, {\"codigo\": \"RA-2044\", \"recogida\": {\"nombre\": \"El Hornero\", \"lat\": -0.202216, \"lon\": -78.494401}, \"entrega\": {\"nombre\": \"Av. Shyris y Naciones Unidas\", \"lat\": -0.1768358, \"lon\": -78.4809463}, \"tipo\": \"caliente\", \"listo_min\": 0.0}, {\"codigo\": \"RA-2045\", \"recogida\": {\"nombre\": \"Los Ceviches De La 10\", \"lat\": -0.204025, \"lon\": -78.498139}, \"entrega\": {\"nombre\": \"Av. Orellana y Av. 12 de Octubre\", \"lat\": -0.202348, \"lon\": -78.4811752}, \"tipo\": \"fria\", \"listo_min\": 0.0}], \"vehiculo\": \"moto\", \"hora_inicio\": \"12:45\", \"fecha\": \"2026-12-15\", \"compartimentos_separados\": true}, \"exacto\": {\"algoritmo\": \"exacto_con_poda\", \"factible\": true, \"resultado\": {\"km\": 10.711110214470867, \"minutos\": 65.29634455764653, \"km_con_carga\": 9.111839584131404, \"bonos\": 2, \"pago_usd\": 12.69, \"pasos\": [{\"parada\": \"R1\", \"codigo\": \"RA-2041\", \"indice\": 1, \"llegada_min\": 0.9157742090923193, \"espera_min\": 6.084225790907681, \"fin_min\": 10.0, \"km_tramo\": 0.3357838766671659, \"carga_despues\": 1, \"edad_entrega_min\": null}, {\"parada\": \"E1\", \"codigo\": \"RA-2041\", \"indice\": 2, \"llegada_min\": 10.743251877000375, \"espera_min\": 0, \"fin_min\": 13.743251877000375, \"km_tramo\": 0.2725256882334545, \"carga_despues\": 0, \"edad_entrega_min\": 3.7432518770003753}, {\"parada\": \"R5\", \"codigo\": \"RA-2045\", \"indice\": 9, \"llegada_min\": 17.189124841561238, \"espera_min\": 0, \"fin_min\": 20.189124841561238, \"km_tramo\": 1.263486753672297, \"carga_despues\": 1, \"edad_entrega_min\": null}, {\"parada\": \"R2\", \"codigo\": \"RA-2042\", \"indice\": 3, \"llegada_min\": 23.747384775473392, \"espera_min\": 0, \"fin_min\": 26.747384775473392, \"km_tramo\": 1.3046953091011069, \"carga_despues\": 2, \"edad_entrega_min\": null}, {\"parada\": \"E5\", \"codigo\": \"RA-2045\", \"indice\": 10, \"llegada_min\": 30.796152676723295, \"espera_min\": 0, \"fin_min\": 33.796152676723295, \"km_tramo\": 1.4845482304582809, \"carga_despues\": 1, \"edad_entrega_min\": 13.607027835162057}, {\"parada\": \"R4\", \"codigo\": \"RA-2044\", \"indice\": 7, \"llegada_min\": 38.244982481261104, \"espera_min\": 0, \"fin_min\": 41.244982481261104, \"km_tramo\": 1.6312375949972167, \"carga_despues\": 2, \"edad_entrega_min\": null}, {\"parada\": \"R3\", \"codigo\": \"RA-2043\", \"indice\": 5, \"llegada_min\": 44.11453977993972, \"espera_min\": 0, \"fin_min\": 47.11453977993972, \"km_tramo\": 1.0521710095154955, \"carga_despues\": 3, \"edad_entrega_min\": null}, {\"parada\": \"E2\", \"codigo\": \"RA-2042\", \"indice\": 4, \"llegada_min\": 52.18281332722768, \"espera_min\": 0, \"fin_min\": 55.18281332722768, \"km_tramo\": 1.8583669673389356, \"carga_despues\": 2, \"edad_entrega_min\": 28.435428551754285}, {\"parada\": \"E3\", \"codigo\": \"RA-2043\", \"indice\": 6, \"llegada_min\": 57.36419989750311, \"espera_min\": 0, \"fin_min\": 60.36419989750311, \"km_tramo\": 0.7998417424343264, \"carga_despues\": 1, \"edad_entrega_min\": 13.249660117563394}, {\"parada\": \"E4\", \"codigo\": \"RA-2044\", \"indice\": 8, \"llegada_min\": 62.296344557646535, \"espera_min\": 0, \"fin_min\": 65.29634455764653, \"km_tramo\": 0.7084530420525875, \"carga_despues\": 0, \"edad_entrega_min\": 24.05136207638543}]}, \"estados\": 7892, \"podados\": 3384, \"calculo_ms\": 29.779899999994086}, \"heuristica\": {\"algoritmo\": \"vecino_mas_cercano_por_pares\", \"factible\": true, \"resultado\": {\"km\": 20.57856933597013, \"minutos\": 92.20759670718985, \"km_con_carga\": 11.872694455575346, \"bonos\": 5, \"pago_usd\": 16.66, \"pasos\": [{\"parada\": \"R1\", \"codigo\": \"RA-2041\", \"indice\": 1, \"llegada_min\": 0.9157742090923193, \"espera_min\": 6.084225790907681, \"fin_min\": 10.0, \"km_tramo\": 0.3357838766671659, \"carga_despues\": 1, \"edad_entrega_min\": null}, {\"parada\": \"E1\", \"codigo\": \"RA-2041\", \"indice\": 2, \"llegada_min\": 10.743251877000375, \"espera_min\": 0, \"fin_min\": 13.743251877000375, \"km_tramo\": 0.2725256882334545, \"carga_despues\": 0, \"edad_entrega_min\": 3.7432518770003753}, {\"parada\": \"R4\", \"codigo\": \"RA-2044\", \"indice\": 7, \"llegada_min\": 14.929942091529938, \"espera_min\": 0, \"fin_min\": 17.929942091529938, \"km_tramo\": 0.43511974532751563, \"carga_despues\": 1, \"edad_entrega_min\": null}, {\"parada\": \"E4\", \"codigo\": \"RA-2044\", \"indice\": 8, \"llegada_min\": 28.096702087636118, \"espera_min\": 0, \"fin_min\": 31.096702087636118, \"km_tramo\": 3.7278119985722538, \"carga_despues\": 0, \"edad_entrega_min\": 13.16675999610618}, {\"parada\": \"R3\", \"codigo\": \"RA-2043\", \"indice\": 5, \"llegada_min\": 39.05664691952609, \"espera_min\": 0, \"fin_min\": 42.05664691952609, \"km_tramo\": 2.9186464383596564, \"carga_despues\": 1, \"edad_entrega_min\": null}, {\"parada\": \"E3\", \"codigo\": \"RA-2043\", \"indice\": 6, \"llegada_min\": 48.79876654423481, \"espera_min\": 0, \"fin_min\": 51.79876654423481, \"km_tramo\": 2.4721105290598695, \"carga_despues\": 0, \"edad_entrega_min\": 9.742119624708721}, {\"parada\": \"R5\", \"codigo\": \"RA-2045\", \"indice\": 9, \"llegada_min\": 61.1687247336738, \"espera_min\": 0, \"fin_min\": 64.1687247336738, \"km_tramo\": 3.4356513361276493, \"carga_despues\": 1, \"edad_entrega_min\": null}, {\"parada\": \"E5\", \"codigo\": \"RA-2045\", \"indice\": 10, \"llegada_min\": 70.82085968509375, \"espera_min\": 0, \"fin_min\": 73.82085968509375, \"km_tramo\": 2.439116148853989, \"carga_despues\": 0, \"edad_entrega_min\": 9.652134951419953}, {\"parada\": \"R2\", \"codigo\": \"RA-2042\", \"indice\": 3, \"llegada_min\": 78.13178736849227, \"espera_min\": 0, \"fin_min\": 81.13178736849227, \"km_tramo\": 1.5806734839127992, \"carga_despues\": 1, \"edad_entrega_min\": null}, {\"parada\": \"E2\", \"codigo\": \"RA-2042\", \"indice\": 4, \"llegada_min\": 89.20759670718985, \"espera_min\": 0, \"fin_min\": 92.20759670718985, \"km_tramo\": 2.9611300908557787, \"carga_despues\": 0, \"edad_entrega_min\": 11.075809338697582}]}, \"estados\": 11, \"podados\": 0, \"calculo_ms\": 0.1038999998854706}, \"id\": \"RUTA-1DEC69DAEFE8\", \"mapa\": \"RUTA-1DEC69DAEFE8.html\"}"
+        }
+      ]
+    },
+    {
+      "caso": "registro_por_chat",
+      "pregunta": "Solicito registrar esta ruta como Repartidor Demo, con moto. Confirmo el registro.",
+      "respuesta": "La ruta **RUTA-1DEC69DAEFE8** ha sido registrada exitosamente a nombre de **Repartidor Demo** (vehículo: **moto**).",
+      "tools": [
+        {
+          "herramienta": "registrar_ruta",
+          "resultado": "{\"ok\": true, \"id\": \"RUTA-1DEC69DAEFE8\", \"archivo\": \"registro_rutas.txt\"}"
+        }
+      ]
+    }
+  ],
+  "consumo": {
+    "llamadas": 14,
+    "input_tokens": 49336,
+    "output_tokens": 2085,
+    "usd_referencia": 0.0057676
+  }
+}

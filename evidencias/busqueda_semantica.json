@@ -1,0 +1,230 @@
+[
+  {
+    "consulta": "Mc Donalds",
+    "solo_semantica": [
+      {
+        "nombre": "Mc Donald´S",
+        "id": "RES-013",
+        "distancia": 0.3065308928489685
+      },
+      {
+        "nombre": "Mc Donalds",
+        "id": "RES-063",
+        "distancia": 0.3110472559928894
+      },
+      {
+        "nombre": "Mc Donald'S",
+        "id": "RES-020",
+        "distancia": 0.32138490676879883
+      },
+      {
+        "nombre": "Kfc",
+        "id": "RES-012",
+        "distancia": 0.42384040355682373
+      }
+    ],
+    "resultado_mitigado": {
+      "candidatos": [
+        {
+          "id": "RES-013",
+          "nombre": "Mc Donald´S",
+          "lat": -0.175078,
+          "lon": -78.492572,
+          "parroquia": "Rumipamba",
+          "direccion": "AV. NACIONES UNIDAS S/N AV. DE LAS AMERICAS"
+        },
+        {
+          "id": "RES-020",
+          "nombre": "Mc Donald'S",
+          "lat": -0.208649,
+          "lon": -78.494982,
+          "parroquia": "Mariscal Sucre",
+          "direccion": "AV. PATRIA E8-33 AV. 6 DE DICIEMBRE"
+        },
+        {
+          "id": "RES-063",
+          "nombre": "Mc Donalds",
+          "lat": -0.189522,
+          "lon": -78.487415,
+          "parroquia": "Iñaquito",
+          "direccion": "AV AMAZONAS N6114 AV REPUBLICA"
+        }
+      ],
+      "requiere_aclaracion": true,
+      "criterio": "Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad."
+    }
+  },
+  {
+    "consulta": "Piza Planett",
+    "solo_semantica": [
+      {
+        "nombre": "Pizza Planet",
+        "id": "RES-031",
+        "distancia": 0.4635849595069885
+      },
+      {
+        "nombre": "Pizza Sa",
+        "id": "RES-055",
+        "distancia": 0.5079819560050964
+      },
+      {
+        "nombre": "Pizza Hut",
+        "id": "RES-014",
+        "distancia": 0.5492092967033386
+      },
+      {
+        "nombre": "Sports Planet",
+        "id": "RES-003",
+        "distancia": 0.5753301382064819
+      }
+    ],
+    "resultado_mitigado": {
+      "candidatos": [
+        {
+          "id": "RES-031",
+          "lon": -78.491485,
+          "nombre": "Pizza Planet",
+          "lat": -0.207944,
+          "parroquia": "Mariscal Sucre",
+          "direccion": "JERONIMO CARRION E10-24 JOSE TAMAYO",
+          "distancia_coseno": 0.4635849595069885
+        },
+        {
+          "parroquia": "Iñaquito",
+          "lon": -78.487159,
+          "nombre": "Pizza Sa",
+          "lat": -0.183451,
+          "id": "RES-055",
+          "direccion": "AMAZONAS 3233 GUAYAS",
+          "distancia_coseno": 0.5079819560050964
+        },
+        {
+          "parroquia": "Rumipamba",
+          "lon": -78.494288,
+          "direccion": "Av. Edmundo Carvajal OE5-276 PASAJE Ramiro Barba",
+          "id": "RES-014",
+          "lat": -0.160685,
+          "nombre": "Pizza Hut",
+          "distancia_coseno": 0.5492092967033386
+        },
+        {
+          "direccion": "AV. AMÉRICA S/N AV. NACIONES UNIDAS",
+          "id": "RES-003",
+          "parroquia": "Rumipamba",
+          "nombre": "Sports Planet",
+          "lon": -78.492572,
+          "lat": -0.175078,
+          "distancia_coseno": 0.5753301382064819
+        }
+      ],
+      "requiere_aclaracion": true,
+      "criterio": "Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad."
+    }
+  },
+  {
+    "consulta": "la marisquería de la Amazonas",
+    "solo_semantica": [
+      {
+        "nombre": "Su Cevicheria De La Prensa",
+        "id": "RES-015",
+        "distancia": 0.37827110290527344
+      },
+      {
+        "nombre": "Los Cebiches De La Rumiñahui",
+        "id": "RES-042",
+        "distancia": 0.38103318214416504
+      },
+      {
+        "nombre": "Jocay Marisqueria No 1",
+        "id": "RES-002",
+        "distancia": 0.3828160762786865
+      },
+      {
+        "nombre": "Cevichería El Ñato",
+        "id": "RES-075",
+        "distancia": 0.38313019275665283
+      }
+    ],
+    "resultado_mitigado": {
+      "candidatos": [
+        {
+          "lat": -0.158289,
+          "nombre": "Su Cevicheria De La Prensa",
+          "direccion": "Av. De la Prensa N45-31 Telegrafo Primero",
+          "lon": -78.488339,
+          "id": "RES-015",
+          "parroquia": "Rumipamba",
+          "distancia_coseno": 0.3712961673736572
+        },
+        {
+          "direccion": "Francisco de salazar E10-134 E isabelA la catÓlica",
+          "nombre": "Los Cebiches De La Rumiñahui",
+          "id": "RES-042",
+          "lat": -0.205129,
+          "parroquia": "Mariscal Sucre",
+          "lon": -78.48418,
+          "distancia_coseno": 0.3739558458328247
+        },
+        {
+          "parroquia": "Mariscal Sucre",
+          "direccion": "9 DE OCTUBRE N24-110 LUIS CORDERO",
+          "lat": -0.20026,
+          "nombre": "Casa Del Cangrejo Y El Pargo",
+          "id": "RES-027",
+          "lon": -78.494183,
+          "distancia_coseno": 0.37686026096343994
+        },
+        {
+          "lat": -0.170206,
+          "id": "RES-002",
+          "nombre": "Jocay Marisqueria No 1",
+          "parroquia": "Iñaquito",
+          "lon": -78.484824,
+          "direccion": "AV. RIO AMAZONAS E3-20 JOSE ARIZAGA",
+          "distancia_coseno": 0.3779172897338867
+        }
+      ],
+      "requiere_aclaracion": true,
+      "criterio": "Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad."
+    }
+  },
+  {
+    "consulta": "Los Motes De La Cordero",
+    "solo_semantica": [
+      {
+        "nombre": "Los Motes De La Cordero",
+        "id": "RES-030",
+        "distancia": 0.3267773389816284
+      },
+      {
+        "nombre": "Las Menestras De La Almagro",
+        "id": "RES-091",
+        "distancia": 0.46618080139160156
+      },
+      {
+        "nombre": "Papitas Fritas Q´Madre Al Carbón Mollejitas Asadas",
+        "id": "RES-104",
+        "distancia": 0.4747891426086426
+      },
+      {
+        "nombre": "La Choza De La Carolina",
+        "id": "RES-097",
+        "distancia": 0.48164016008377075
+      }
+    ],
+    "resultado_mitigado": {
+      "candidatos": [
+        {
+          "id": "RES-030",
+          "nombre": "Los Motes De La Cordero",
+          "lat": -0.200654,
+          "lon": -78.492491,
+          "parroquia": "Mariscal Sucre",
+          "direccion": "LUIS CORDERO E4-200 MARISCAL FOCH"
+        }
+      ],
+      "requiere_aclaracion": false,
+      "criterio": "Nombre exacto + coseno; margen < 0.05 requiere aclaración. Umbral experimental, no probabilidad."
+    }
+  }
+]

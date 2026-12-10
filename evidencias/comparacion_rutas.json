@@ -1,0 +1,1272 @@
+[
+  {
+    "exacto": {
+      "algoritmo": "exacto_con_poda",
+      "factible": true,
+      "resultado": {
+        "km": 10.711110214470867,
+        "minutos": 65.29634455764653,
+        "km_con_carga": 9.111839584131404,
+        "bonos": 2,
+        "pago_usd": 12.69,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 17.189124841561238,
+            "espera_min": 0,
+            "fin_min": 20.189124841561238,
+            "km_tramo": 1.263486753672297,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 23.747384775473392,
+            "espera_min": 0,
+            "fin_min": 26.747384775473392,
+            "km_tramo": 1.3046953091011069,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 30.796152676723295,
+            "espera_min": 0,
+            "fin_min": 33.796152676723295,
+            "km_tramo": 1.4845482304582809,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.607027835162057
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 38.244982481261104,
+            "espera_min": 0,
+            "fin_min": 41.244982481261104,
+            "km_tramo": 1.6312375949972167,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 44.11453977993972,
+            "espera_min": 0,
+            "fin_min": 47.11453977993972,
+            "km_tramo": 1.0521710095154955,
+            "carga_despues": 3,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 52.18281332722768,
+            "espera_min": 0,
+            "fin_min": 55.18281332722768,
+            "km_tramo": 1.8583669673389356,
+            "carga_despues": 2,
+            "edad_entrega_min": 28.435428551754285
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 57.36419989750311,
+            "espera_min": 0,
+            "fin_min": 60.36419989750311,
+            "km_tramo": 0.7998417424343264,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.249660117563394
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 62.296344557646535,
+            "espera_min": 0,
+            "fin_min": 65.29634455764653,
+            "km_tramo": 0.7084530420525875,
+            "carga_despues": 0,
+            "edad_entrega_min": 24.05136207638543
+          }
+        ]
+      },
+      "estados": 7892,
+      "podados": 3384,
+      "calculo_ms": 26.587500000005093
+    },
+    "heuristica": {
+      "algoritmo": "vecino_mas_cercano_por_pares",
+      "factible": true,
+      "resultado": {
+        "km": 20.57856933597013,
+        "minutos": 92.20759670718985,
+        "km_con_carga": 11.872694455575346,
+        "bonos": 5,
+        "pago_usd": 16.66,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 14.929942091529938,
+            "espera_min": 0,
+            "fin_min": 17.929942091529938,
+            "km_tramo": 0.43511974532751563,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 28.096702087636118,
+            "espera_min": 0,
+            "fin_min": 31.096702087636118,
+            "km_tramo": 3.7278119985722538,
+            "carga_despues": 0,
+            "edad_entrega_min": 13.16675999610618
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 39.05664691952609,
+            "espera_min": 0,
+            "fin_min": 42.05664691952609,
+            "km_tramo": 2.9186464383596564,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 48.79876654423481,
+            "espera_min": 0,
+            "fin_min": 51.79876654423481,
+            "km_tramo": 2.4721105290598695,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.742119624708721
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 61.1687247336738,
+            "espera_min": 0,
+            "fin_min": 64.1687247336738,
+            "km_tramo": 3.4356513361276493,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 70.82085968509375,
+            "espera_min": 0,
+            "fin_min": 73.82085968509375,
+            "km_tramo": 2.439116148853989,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.652134951419953
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 78.13178736849227,
+            "espera_min": 0,
+            "fin_min": 81.13178736849227,
+            "km_tramo": 1.5806734839127992,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 89.20759670718985,
+            "espera_min": 0,
+            "fin_min": 92.20759670718985,
+            "km_tramo": 2.9611300908557787,
+            "carga_despues": 0,
+            "edad_entrega_min": 11.075809338697582
+          }
+        ]
+      },
+      "estados": 11,
+      "podados": 0,
+      "calculo_ms": 0.09529999988444615
+    }
+  },
+  {
+    "exacto": {
+      "algoritmo": "exacto_con_poda",
+      "factible": true,
+      "resultado": {
+        "km": 10.711110214470867,
+        "minutos": 65.29634455764653,
+        "km_con_carga": 9.111839584131404,
+        "bonos": 2,
+        "pago_usd": 12.69,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 17.189124841561238,
+            "espera_min": 0,
+            "fin_min": 20.189124841561238,
+            "km_tramo": 1.263486753672297,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 23.747384775473392,
+            "espera_min": 0,
+            "fin_min": 26.747384775473392,
+            "km_tramo": 1.3046953091011069,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 30.796152676723295,
+            "espera_min": 0,
+            "fin_min": 33.796152676723295,
+            "km_tramo": 1.4845482304582809,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.607027835162057
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 38.244982481261104,
+            "espera_min": 0,
+            "fin_min": 41.244982481261104,
+            "km_tramo": 1.6312375949972167,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 44.11453977993972,
+            "espera_min": 0,
+            "fin_min": 47.11453977993972,
+            "km_tramo": 1.0521710095154955,
+            "carga_despues": 3,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 52.18281332722768,
+            "espera_min": 0,
+            "fin_min": 55.18281332722768,
+            "km_tramo": 1.8583669673389356,
+            "carga_despues": 2,
+            "edad_entrega_min": 28.435428551754285
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 57.36419989750311,
+            "espera_min": 0,
+            "fin_min": 60.36419989750311,
+            "km_tramo": 0.7998417424343264,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.249660117563394
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 62.296344557646535,
+            "espera_min": 0,
+            "fin_min": 65.29634455764653,
+            "km_tramo": 0.7084530420525875,
+            "carga_despues": 0,
+            "edad_entrega_min": 24.05136207638543
+          }
+        ]
+      },
+      "estados": 7892,
+      "podados": 3384,
+      "calculo_ms": 26.689899999837507
+    },
+    "heuristica": {
+      "algoritmo": "vecino_mas_cercano_por_pares",
+      "factible": true,
+      "resultado": {
+        "km": 20.57856933597013,
+        "minutos": 92.20759670718985,
+        "km_con_carga": 11.872694455575346,
+        "bonos": 5,
+        "pago_usd": 16.66,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 14.929942091529938,
+            "espera_min": 0,
+            "fin_min": 17.929942091529938,
+            "km_tramo": 0.43511974532751563,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 28.096702087636118,
+            "espera_min": 0,
+            "fin_min": 31.096702087636118,
+            "km_tramo": 3.7278119985722538,
+            "carga_despues": 0,
+            "edad_entrega_min": 13.16675999610618
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 39.05664691952609,
+            "espera_min": 0,
+            "fin_min": 42.05664691952609,
+            "km_tramo": 2.9186464383596564,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 48.79876654423481,
+            "espera_min": 0,
+            "fin_min": 51.79876654423481,
+            "km_tramo": 2.4721105290598695,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.742119624708721
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 61.1687247336738,
+            "espera_min": 0,
+            "fin_min": 64.1687247336738,
+            "km_tramo": 3.4356513361276493,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 70.82085968509375,
+            "espera_min": 0,
+            "fin_min": 73.82085968509375,
+            "km_tramo": 2.439116148853989,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.652134951419953
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 78.13178736849227,
+            "espera_min": 0,
+            "fin_min": 81.13178736849227,
+            "km_tramo": 1.5806734839127992,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 89.20759670718985,
+            "espera_min": 0,
+            "fin_min": 92.20759670718985,
+            "km_tramo": 2.9611300908557787,
+            "carga_despues": 0,
+            "edad_entrega_min": 11.075809338697582
+          }
+        ]
+      },
+      "estados": 11,
+      "podados": 0,
+      "calculo_ms": 0.08960000013757963
+    }
+  },
+  {
+    "exacto": {
+      "algoritmo": "exacto_con_poda",
+      "factible": true,
+      "resultado": {
+        "km": 10.711110214470867,
+        "minutos": 65.29634455764653,
+        "km_con_carga": 9.111839584131404,
+        "bonos": 2,
+        "pago_usd": 12.69,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 17.189124841561238,
+            "espera_min": 0,
+            "fin_min": 20.189124841561238,
+            "km_tramo": 1.263486753672297,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 23.747384775473392,
+            "espera_min": 0,
+            "fin_min": 26.747384775473392,
+            "km_tramo": 1.3046953091011069,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 30.796152676723295,
+            "espera_min": 0,
+            "fin_min": 33.796152676723295,
+            "km_tramo": 1.4845482304582809,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.607027835162057
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 38.244982481261104,
+            "espera_min": 0,
+            "fin_min": 41.244982481261104,
+            "km_tramo": 1.6312375949972167,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 44.11453977993972,
+            "espera_min": 0,
+            "fin_min": 47.11453977993972,
+            "km_tramo": 1.0521710095154955,
+            "carga_despues": 3,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 52.18281332722768,
+            "espera_min": 0,
+            "fin_min": 55.18281332722768,
+            "km_tramo": 1.8583669673389356,
+            "carga_despues": 2,
+            "edad_entrega_min": 28.435428551754285
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 57.36419989750311,
+            "espera_min": 0,
+            "fin_min": 60.36419989750311,
+            "km_tramo": 0.7998417424343264,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.249660117563394
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 62.296344557646535,
+            "espera_min": 0,
+            "fin_min": 65.29634455764653,
+            "km_tramo": 0.7084530420525875,
+            "carga_despues": 0,
+            "edad_entrega_min": 24.05136207638543
+          }
+        ]
+      },
+      "estados": 7892,
+      "podados": 3384,
+      "calculo_ms": 26.59590000030221
+    },
+    "heuristica": {
+      "algoritmo": "vecino_mas_cercano_por_pares",
+      "factible": true,
+      "resultado": {
+        "km": 20.57856933597013,
+        "minutos": 92.20759670718985,
+        "km_con_carga": 11.872694455575346,
+        "bonos": 5,
+        "pago_usd": 16.66,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 14.929942091529938,
+            "espera_min": 0,
+            "fin_min": 17.929942091529938,
+            "km_tramo": 0.43511974532751563,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 28.096702087636118,
+            "espera_min": 0,
+            "fin_min": 31.096702087636118,
+            "km_tramo": 3.7278119985722538,
+            "carga_despues": 0,
+            "edad_entrega_min": 13.16675999610618
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 39.05664691952609,
+            "espera_min": 0,
+            "fin_min": 42.05664691952609,
+            "km_tramo": 2.9186464383596564,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 48.79876654423481,
+            "espera_min": 0,
+            "fin_min": 51.79876654423481,
+            "km_tramo": 2.4721105290598695,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.742119624708721
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 61.1687247336738,
+            "espera_min": 0,
+            "fin_min": 64.1687247336738,
+            "km_tramo": 3.4356513361276493,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 70.82085968509375,
+            "espera_min": 0,
+            "fin_min": 73.82085968509375,
+            "km_tramo": 2.439116148853989,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.652134951419953
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 78.13178736849227,
+            "espera_min": 0,
+            "fin_min": 81.13178736849227,
+            "km_tramo": 1.5806734839127992,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 89.20759670718985,
+            "espera_min": 0,
+            "fin_min": 92.20759670718985,
+            "km_tramo": 2.9611300908557787,
+            "carga_despues": 0,
+            "edad_entrega_min": 11.075809338697582
+          }
+        ]
+      },
+      "estados": 11,
+      "podados": 0,
+      "calculo_ms": 0.09099999988393392
+    }
+  },
+  {
+    "exacto": {
+      "algoritmo": "exacto_con_poda",
+      "factible": true,
+      "resultado": {
+        "km": 10.711110214470867,
+        "minutos": 65.29634455764653,
+        "km_con_carga": 9.111839584131404,
+        "bonos": 2,
+        "pago_usd": 12.69,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 17.189124841561238,
+            "espera_min": 0,
+            "fin_min": 20.189124841561238,
+            "km_tramo": 1.263486753672297,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 23.747384775473392,
+            "espera_min": 0,
+            "fin_min": 26.747384775473392,
+            "km_tramo": 1.3046953091011069,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 30.796152676723295,
+            "espera_min": 0,
+            "fin_min": 33.796152676723295,
+            "km_tramo": 1.4845482304582809,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.607027835162057
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 38.244982481261104,
+            "espera_min": 0,
+            "fin_min": 41.244982481261104,
+            "km_tramo": 1.6312375949972167,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 44.11453977993972,
+            "espera_min": 0,
+            "fin_min": 47.11453977993972,
+            "km_tramo": 1.0521710095154955,
+            "carga_despues": 3,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 52.18281332722768,
+            "espera_min": 0,
+            "fin_min": 55.18281332722768,
+            "km_tramo": 1.8583669673389356,
+            "carga_despues": 2,
+            "edad_entrega_min": 28.435428551754285
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 57.36419989750311,
+            "espera_min": 0,
+            "fin_min": 60.36419989750311,
+            "km_tramo": 0.7998417424343264,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.249660117563394
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 62.296344557646535,
+            "espera_min": 0,
+            "fin_min": 65.29634455764653,
+            "km_tramo": 0.7084530420525875,
+            "carga_despues": 0,
+            "edad_entrega_min": 24.05136207638543
+          }
+        ]
+      },
+      "estados": 7892,
+      "podados": 3384,
+      "calculo_ms": 26.59029999995255
+    },
+    "heuristica": {
+      "algoritmo": "vecino_mas_cercano_por_pares",
+      "factible": true,
+      "resultado": {
+        "km": 20.57856933597013,
+        "minutos": 92.20759670718985,
+        "km_con_carga": 11.872694455575346,
+        "bonos": 5,
+        "pago_usd": 16.66,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 14.929942091529938,
+            "espera_min": 0,
+            "fin_min": 17.929942091529938,
+            "km_tramo": 0.43511974532751563,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 28.096702087636118,
+            "espera_min": 0,
+            "fin_min": 31.096702087636118,
+            "km_tramo": 3.7278119985722538,
+            "carga_despues": 0,
+            "edad_entrega_min": 13.16675999610618
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 39.05664691952609,
+            "espera_min": 0,
+            "fin_min": 42.05664691952609,
+            "km_tramo": 2.9186464383596564,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 48.79876654423481,
+            "espera_min": 0,
+            "fin_min": 51.79876654423481,
+            "km_tramo": 2.4721105290598695,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.742119624708721
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 61.1687247336738,
+            "espera_min": 0,
+            "fin_min": 64.1687247336738,
+            "km_tramo": 3.4356513361276493,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 70.82085968509375,
+            "espera_min": 0,
+            "fin_min": 73.82085968509375,
+            "km_tramo": 2.439116148853989,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.652134951419953
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 78.13178736849227,
+            "espera_min": 0,
+            "fin_min": 81.13178736849227,
+            "km_tramo": 1.5806734839127992,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 89.20759670718985,
+            "espera_min": 0,
+            "fin_min": 92.20759670718985,
+            "km_tramo": 2.9611300908557787,
+            "carga_despues": 0,
+            "edad_entrega_min": 11.075809338697582
+          }
+        ]
+      },
+      "estados": 11,
+      "podados": 0,
+      "calculo_ms": 0.0874000002113462
+    }
+  },
+  {
+    "exacto": {
+      "algoritmo": "exacto_con_poda",
+      "factible": true,
+      "resultado": {
+        "km": 10.711110214470867,
+        "minutos": 65.29634455764653,
+        "km_con_carga": 9.111839584131404,
+        "bonos": 2,
+        "pago_usd": 12.69,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 17.189124841561238,
+            "espera_min": 0,
+            "fin_min": 20.189124841561238,
+            "km_tramo": 1.263486753672297,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 23.747384775473392,
+            "espera_min": 0,
+            "fin_min": 26.747384775473392,
+            "km_tramo": 1.3046953091011069,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 30.796152676723295,
+            "espera_min": 0,
+            "fin_min": 33.796152676723295,
+            "km_tramo": 1.4845482304582809,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.607027835162057
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 38.244982481261104,
+            "espera_min": 0,
+            "fin_min": 41.244982481261104,
+            "km_tramo": 1.6312375949972167,
+            "carga_despues": 2,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 44.11453977993972,
+            "espera_min": 0,
+            "fin_min": 47.11453977993972,
+            "km_tramo": 1.0521710095154955,
+            "carga_despues": 3,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 52.18281332722768,
+            "espera_min": 0,
+            "fin_min": 55.18281332722768,
+            "km_tramo": 1.8583669673389356,
+            "carga_despues": 2,
+            "edad_entrega_min": 28.435428551754285
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 57.36419989750311,
+            "espera_min": 0,
+            "fin_min": 60.36419989750311,
+            "km_tramo": 0.7998417424343264,
+            "carga_despues": 1,
+            "edad_entrega_min": 13.249660117563394
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 62.296344557646535,
+            "espera_min": 0,
+            "fin_min": 65.29634455764653,
+            "km_tramo": 0.7084530420525875,
+            "carga_despues": 0,
+            "edad_entrega_min": 24.05136207638543
+          }
+        ]
+      },
+      "estados": 7892,
+      "podados": 3384,
+      "calculo_ms": 26.492899999993824
+    },
+    "heuristica": {
+      "algoritmo": "vecino_mas_cercano_por_pares",
+      "factible": true,
+      "resultado": {
+        "km": 20.57856933597013,
+        "minutos": 92.20759670718985,
+        "km_con_carga": 11.872694455575346,
+        "bonos": 5,
+        "pago_usd": 16.66,
+        "pasos": [
+          {
+            "parada": "R1",
+            "codigo": "RA-2041",
+            "indice": 1,
+            "llegada_min": 0.9157742090923193,
+            "espera_min": 6.084225790907681,
+            "fin_min": 10.0,
+            "km_tramo": 0.3357838766671659,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E1",
+            "codigo": "RA-2041",
+            "indice": 2,
+            "llegada_min": 10.743251877000375,
+            "espera_min": 0,
+            "fin_min": 13.743251877000375,
+            "km_tramo": 0.2725256882334545,
+            "carga_despues": 0,
+            "edad_entrega_min": 3.7432518770003753
+          },
+          {
+            "parada": "R4",
+            "codigo": "RA-2044",
+            "indice": 7,
+            "llegada_min": 14.929942091529938,
+            "espera_min": 0,
+            "fin_min": 17.929942091529938,
+            "km_tramo": 0.43511974532751563,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E4",
+            "codigo": "RA-2044",
+            "indice": 8,
+            "llegada_min": 28.096702087636118,
+            "espera_min": 0,
+            "fin_min": 31.096702087636118,
+            "km_tramo": 3.7278119985722538,
+            "carga_despues": 0,
+            "edad_entrega_min": 13.16675999610618
+          },
+          {
+            "parada": "R3",
+            "codigo": "RA-2043",
+            "indice": 5,
+            "llegada_min": 39.05664691952609,
+            "espera_min": 0,
+            "fin_min": 42.05664691952609,
+            "km_tramo": 2.9186464383596564,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E3",
+            "codigo": "RA-2043",
+            "indice": 6,
+            "llegada_min": 48.79876654423481,
+            "espera_min": 0,
+            "fin_min": 51.79876654423481,
+            "km_tramo": 2.4721105290598695,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.742119624708721
+          },
+          {
+            "parada": "R5",
+            "codigo": "RA-2045",
+            "indice": 9,
+            "llegada_min": 61.1687247336738,
+            "espera_min": 0,
+            "fin_min": 64.1687247336738,
+            "km_tramo": 3.4356513361276493,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E5",
+            "codigo": "RA-2045",
+            "indice": 10,
+            "llegada_min": 70.82085968509375,
+            "espera_min": 0,
+            "fin_min": 73.82085968509375,
+            "km_tramo": 2.439116148853989,
+            "carga_despues": 0,
+            "edad_entrega_min": 9.652134951419953
+          },
+          {
+            "parada": "R2",
+            "codigo": "RA-2042",
+            "indice": 3,
+            "llegada_min": 78.13178736849227,
+            "espera_min": 0,
+            "fin_min": 81.13178736849227,
+            "km_tramo": 1.5806734839127992,
+            "carga_despues": 1,
+            "edad_entrega_min": null
+          },
+          {
+            "parada": "E2",
+            "codigo": "RA-2042",
+            "indice": 4,
+            "llegada_min": 89.20759670718985,
+            "espera_min": 0,
+            "fin_min": 92.20759670718985,
+            "km_tramo": 2.9611300908557787,
+            "carga_despues": 0,
+            "edad_entrega_min": 11.075809338697582
+          }
+        ]
+      },
+      "estados": 11,
+      "podados": 0,
+      "calculo_ms": 0.089399999978923
+    }
+  }
+]

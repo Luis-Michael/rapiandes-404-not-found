@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.chroma/
+cache/
+salidas/
+*.log
+.streamlit/secrets.toml

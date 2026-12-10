@@ -1,0 +1,78 @@
+[
+  {
+    "nombre": "Plaza Foch",
+    "lat": -0.2028979,
+    "lon": -78.4910542,
+    "nodo_osm": 4679496590,
+    "nodos_candidatos": [
+      4679496590
+    ],
+    "aproximado": false,
+    "fuente": "Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle"
+  },
+  {
+    "nombre": "Av. Amazonas y Av. Colón",
+    "lat": -0.2002464,
+    "lon": -78.4909987,
+    "nodo_osm": 264270346,
+    "nodos_candidatos": [
+      264270346,
+      264270354
+    ],
+    "aproximado": false,
+    "fuente": "Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle"
+  },
+  {
+    "nombre": "Av. 6 de Diciembre y Av. Eloy Alfaro",
+    "lat": -0.1868714,
+    "lon": -78.479608,
+    "nodo_osm": 2817313594,
+    "nodos_candidatos": [
+      2817313594,
+      2817313595,
+      2817313596,
+      2817313597
+    ],
+    "aproximado": false,
+    "fuente": "Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle"
+  },
+  {
+    "nombre": "Av. República de El Salvador y Portugal",
+    "lat": -0.1818299,
+    "lon": -78.4802248,
+    "nodo_osm": 264968243,
+    "nodos_candidatos": [
+      264968243,
+      264968246,
+      3363519777,
+      3363519778
+    ],
+    "aproximado": false,
+    "fuente": "Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle"
+  },
+  {
+    "nombre": "Av. Shyris y Naciones Unidas",
+    "lat": -0.1768358,
+    "lon": -78.4809463,
+    "nodo_osm": 267187127,
+    "nodos_candidatos": [
+      267187127,
+      588152914,
+      3578687742,
+      4022835198
+    ],
+    "aproximado": false,
+    "fuente": "Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle"
+  },
+  {
+    "nombre": "Av. Orellana y Av. 12 de Octubre",
+    "lat": -0.202348,
+    "lon": -78.4811752,
+    "nodo_osm": 2483734989,
+    "nodos_candidatos": [
+      2483734989
+    ],
+    "aproximado": true,
+    "fuente": "Intersección de calles en grafo_rapiandes_drive.graphml; si aproximado, acceso a glorieta a menos de 40 m de la otra calle"
+  }
+]

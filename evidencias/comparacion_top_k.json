@@ -1,0 +1,242 @@
+[
+  {
+    "pregunta": "¿Qué hago si el cliente no responde?",
+    "top_k": 2,
+    "seccion_esperada": 9,
+    "acierto": true,
+    "caracteres_contexto": 524,
+    "documentos": [
+      {
+        "texto": "9. CLIENTE QUE NO RESPONDE\nSi el cliente no responde, el repartidor espera 5 minutos y hace 2 llamadas. Si no hay respuesta, reporta \"cliente ausente\" y el pedido se devuelve al restaurante solo si este queda a menos de 1 km; si no, el repartidor conserva el pedido y se registra como no entregado.",
+        "titulo": "CLIENTE QUE NO RESPONDE",
+        "seccion": 9,
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "distancia_coseno": 0.2977921962738037
+      },
+      {
+        "texto": "6. TIEMPO DE PREPARACIÓN\nEl repartidor no debe llegar al restaurante antes de que el pedido esté listo. El tiempo de preparación aparece en la comanda. Si llega antes, el tiempo de espera cuenta como tiempo perdido de la ruta.",
+        "seccion": 6,
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "TIEMPO DE PREPARACIÓN",
+        "distancia_coseno": 0.4401949644088745
+      }
+    ]
+  },
+  {
+    "pregunta": "¿Qué hago si el cliente no responde?",
+    "top_k": 4,
+    "seccion_esperada": 9,
+    "acierto": true,
+    "caracteres_contexto": 877,
+    "documentos": [
+      {
+        "texto": "9. CLIENTE QUE NO RESPONDE\nSi el cliente no responde, el repartidor espera 5 minutos y hace 2 llamadas. Si no hay respuesta, reporta \"cliente ausente\" y el pedido se devuelve al restaurante solo si este queda a menos de 1 km; si no, el repartidor conserva el pedido y se registra como no entregado.",
+        "seccion": 9,
+        "titulo": "CLIENTE QUE NO RESPONDE",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "distancia_coseno": 0.2977921962738037
+      },
+      {
+        "texto": "6. TIEMPO DE PREPARACIÓN\nEl repartidor no debe llegar al restaurante antes de que el pedido esté listo. El tiempo de preparación aparece en la comanda. Si llega antes, el tiempo de espera cuenta como tiempo perdido de la ruta.",
+        "titulo": "TIEMPO DE PREPARACIÓN",
+        "seccion": 6,
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "distancia_coseno": 0.4401949644088745
+      },
+      {
+        "texto": "4. REGLA DE RECOGIDA Y ENTREGA\nCada pedido debe recogerse en el restaurante antes de entregarse al cliente. No se puede entregar un pedido que todavía no se ha recogido.",
+        "seccion": 4,
+        "titulo": "REGLA DE RECOGIDA Y ENTREGA",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "distancia_coseno": 0.4487992525100708
+      },
+      {
+        "texto": "10. PEDIDOS QUE NO SE ACEPTAN\n- Bebidas alcohólicas sin verificación de mayoría de edad.\n- Pedidos con peso mayor a 8 kg.\n- Pedidos sin dirección de entrega o sin teléfono del cliente.",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "PEDIDOS QUE NO SE ACEPTAN",
+        "seccion": 10,
+        "distancia_coseno": 0.4536585211753845
+      }
+    ]
+  },
+  {
+    "pregunta": "¿Qué necesito para registrar una ruta?",
+    "top_k": 2,
+    "seccion_esperada": 11,
+    "acierto": true,
+    "caracteres_contexto": 528,
+    "documentos": [
+      {
+        "texto": "11. DATOS OBLIGATORIOS PARA REGISTRAR UNA RUTA DE REPARTO\nPara registrar una ruta se requiere: nombre del repartidor, vehículo (moto o bicicleta), lista de pedidos con código, restaurante de recogida y dirección de entrega, orden de paradas, kilómetros totales, minutos totales y pago estimado. Si falta cualquiera de estos datos, la ruta no puede registrarse.",
+        "titulo": "DATOS OBLIGATORIOS PARA REGISTRAR UNA RUTA DE REPARTO",
+        "seccion": 11,
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "distancia_coseno": 0.26641303300857544
+      },
+      {
+        "texto": "1. EQUIPO OBLIGATORIO\nCasco certificado, chaleco reflectivo con el logo de RapiAndes, mochila térmica limpia y celular con al menos 30 % de batería al iniciar el turno.",
+        "seccion": 1,
+        "titulo": "EQUIPO OBLIGATORIO",
+        "fuente": "02_Manual_del_Repartidor.txt",
+        "distancia_coseno": 0.3778480291366577
+      }
+    ]
+  },
+  {
+    "pregunta": "¿Qué necesito para registrar una ruta?",
+    "top_k": 4,
+    "seccion_esperada": 11,
+    "acierto": true,
+    "caracteres_contexto": 926,
+    "documentos": [
+      {
+        "texto": "11. DATOS OBLIGATORIOS PARA REGISTRAR UNA RUTA DE REPARTO\nPara registrar una ruta se requiere: nombre del repartidor, vehículo (moto o bicicleta), lista de pedidos con código, restaurante de recogida y dirección de entrega, orden de paradas, kilómetros totales, minutos totales y pago estimado. Si falta cualquiera de estos datos, la ruta no puede registrarse.",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "seccion": 11,
+        "titulo": "DATOS OBLIGATORIOS PARA REGISTRAR UNA RUTA DE REPARTO",
+        "distancia_coseno": 0.26641303300857544
+      },
+      {
+        "texto": "1. EQUIPO OBLIGATORIO\nCasco certificado, chaleco reflectivo con el logo de RapiAndes, mochila térmica limpia y celular con al menos 30 % de batería al iniciar el turno.",
+        "seccion": 1,
+        "titulo": "EQUIPO OBLIGATORIO",
+        "fuente": "02_Manual_del_Repartidor.txt",
+        "distancia_coseno": 0.3778480291366577
+      },
+      {
+        "texto": "1. OBJETIVO\nRegular cómo los repartidores de RapiAndes recogen y entregan pedidos de comida en el centro-norte de Quito.",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "OBJETIVO",
+        "seccion": 1,
+        "distancia_coseno": 0.43004149198532104
+      },
+      {
+        "texto": "5. LA COMANDA\nCada pedido tiene una comanda (ticket) con: código del pedido, restaurante, productos, tipo de comida (caliente, fría o helada), tiempo de preparación, dirección de entrega, referencia y teléfono del cliente. El repartidor debe fotografiar la comanda al recogerla.",
+        "fuente": "02_Manual_del_Repartidor.txt",
+        "seccion": 5,
+        "titulo": "LA COMANDA",
+        "distancia_coseno": 0.4359469413757324
+      }
+    ]
+  },
+  {
+    "pregunta": "¿Cuál es la capacidad de pedidos en moto?",
+    "top_k": 2,
+    "seccion_esperada": 3,
+    "acierto": true,
+    "caracteres_contexto": 458,
+    "documentos": [
+      {
+        "texto": "3. PEDIDOS SIMULTÁNEOS\n- Un repartidor en moto puede llevar como máximo 3 pedidos al mismo tiempo en su mochila.\n- Un repartidor en bicicleta puede llevar como máximo 2 pedidos al mismo tiempo.\n- Un pedido se cuenta en la mochila desde que se recoge hasta que se entrega.",
+        "seccion": 3,
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "PEDIDOS SIMULTÁNEOS",
+        "distancia_coseno": 0.3093923330307007
+      },
+      {
+        "texto": "7. VELOCIDADES DE PLANIFICACIÓN\n- Moto: 22 km/h promedio en el centro-norte; 15 km/h entre 17:00 y 19:30.\n- Bicicleta: 14 km/h promedio.\n- Cada parada (recogida o entrega) suma 3 minutos.",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "VELOCIDADES DE PLANIFICACIÓN",
+        "seccion": 7,
+        "distancia_coseno": 0.39002925157546997
+      }
+    ]
+  },
+  {
+    "pregunta": "¿Cuál es la capacidad de pedidos en moto?",
+    "top_k": 4,
+    "seccion_esperada": 3,
+    "acierto": true,
+    "caracteres_contexto": 1114,
+    "documentos": [
+      {
+        "texto": "3. PEDIDOS SIMULTÁNEOS\n- Un repartidor en moto puede llevar como máximo 3 pedidos al mismo tiempo en su mochila.\n- Un repartidor en bicicleta puede llevar como máximo 2 pedidos al mismo tiempo.\n- Un pedido se cuenta en la mochila desde que se recoge hasta que se entrega.",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "PEDIDOS SIMULTÁNEOS",
+        "seccion": 3,
+        "distancia_coseno": 0.3093923330307007
+      },
+      {
+        "texto": "7. VELOCIDADES DE PLANIFICACIÓN\n- Moto: 22 km/h promedio en el centro-norte; 15 km/h entre 17:00 y 19:30.\n- Bicicleta: 14 km/h promedio.\n- Cada parada (recogida o entrega) suma 3 minutos.",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "VELOCIDADES DE PLANIFICACIÓN",
+        "seccion": 7,
+        "distancia_coseno": 0.39002925157546997
+      },
+      {
+        "texto": "3. ZONAS DONDE NO SE CIRCULA EN MOTO\n- La Plaza Foch y las calles peatonales de La Mariscal los viernes y sábados desde las 19:00: el repartidor estaciona y entrega a pie.\n- El interior del Parque La Carolina y del Parque El Ejido.\n- Ciclovías: solo las pueden usar los repartidores en bicicleta.",
+        "fuente": "02_Manual_del_Repartidor.txt",
+        "titulo": "ZONAS DONDE NO SE CIRCULA EN MOTO",
+        "seccion": 3,
+        "distancia_coseno": 0.4208793044090271
+      },
+      {
+        "texto": "11. DATOS OBLIGATORIOS PARA REGISTRAR UNA RUTA DE REPARTO\nPara registrar una ruta se requiere: nombre del repartidor, vehículo (moto o bicicleta), lista de pedidos con código, restaurante de recogida y dirección de entrega, orden de paradas, kilómetros totales, minutos totales y pago estimado. Si falta cualquiera de estos datos, la ruta no puede registrarse.",
+        "seccion": 11,
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "DATOS OBLIGATORIOS PARA REGISTRAR UNA RUTA DE REPARTO",
+        "distancia_coseno": 0.4223354458808899
+      }
+    ]
+  },
+  {
+    "pregunta": "¿Cómo se paga al repartidor?",
+    "top_k": 2,
+    "seccion_esperada": 8,
+    "acierto": true,
+    "caracteres_contexto": 429,
+    "documentos": [
+      {
+        "texto": "8. PAGO AL REPARTIDOR\n- USD 1,50 por cada pedido entregado.\n- USD 0,35 por cada kilómetro recorrido con al menos un pedido en la mochila.\n- Bono de USD 1,00 por cada pedido entregado antes de la mitad de su tiempo máximo.\nLos kilómetros recorridos sin pedidos en la mochila no se pagan.",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "titulo": "PAGO AL REPARTIDOR",
+        "seccion": 8,
+        "distancia_coseno": 0.2753830552101135
+      },
+      {
+        "texto": "6. PROPINAS\nLas propinas que da el cliente en la aplicación se pagan completas al repartidor. El repartidor no puede pedir propina en efectivo.",
+        "seccion": 6,
+        "fuente": "02_Manual_del_Repartidor.txt",
+        "titulo": "PROPINAS",
+        "distancia_coseno": 0.3518019914627075
+      }
+    ]
+  },
+  {
+    "pregunta": "¿Cómo se paga al repartidor?",
+    "top_k": 4,
+    "seccion_esperada": 8,
+    "acierto": true,
+    "caracteres_contexto": 876,
+    "documentos": [
+      {
+        "texto": "8. PAGO AL REPARTIDOR\n- USD 1,50 por cada pedido entregado.\n- USD 0,35 por cada kilómetro recorrido con al menos un pedido en la mochila.\n- Bono de USD 1,00 por cada pedido entregado antes de la mitad de su tiempo máximo.\nLos kilómetros recorridos sin pedidos en la mochila no se pagan.",
+        "titulo": "PAGO AL REPARTIDOR",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "seccion": 8,
+        "distancia_coseno": 0.2753830552101135
+      },
+      {
+        "texto": "6. PROPINAS\nLas propinas que da el cliente en la aplicación se pagan completas al repartidor. El repartidor no puede pedir propina en efectivo.",
+        "seccion": 6,
+        "fuente": "02_Manual_del_Repartidor.txt",
+        "titulo": "PROPINAS",
+        "distancia_coseno": 0.3518019914627075
+      },
+      {
+        "texto": "5. LA COMANDA\nCada pedido tiene una comanda (ticket) con: código del pedido, restaurante, productos, tipo de comida (caliente, fría o helada), tiempo de preparación, dirección de entrega, referencia y teléfono del cliente. El repartidor debe fotografiar la comanda al recogerla.",
+        "titulo": "LA COMANDA",
+        "seccion": 5,
+        "fuente": "02_Manual_del_Repartidor.txt",
+        "distancia_coseno": 0.36890387535095215
+      },
+      {
+        "texto": "4. REGLA DE RECOGIDA Y ENTREGA\nCada pedido debe recogerse en el restaurante antes de entregarse al cliente. No se puede entregar un pedido que todavía no se ha recogido.",
+        "titulo": "REGLA DE RECOGIDA Y ENTREGA",
+        "fuente": "01_Politicas_Plataforma_RapiAndes.txt",
+        "seccion": 4,
+        "distancia_coseno": 0.3712368607521057
+      }
+    ]
+  }
+]

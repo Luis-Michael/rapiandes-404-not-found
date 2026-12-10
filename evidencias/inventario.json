@@ -1,0 +1,11 @@
+{
+  "restaurantes": 120,
+  "secciones_normativa": 19,
+  "hashes_originales": {
+    "base_conocimiento\\01_Politicas_Plataforma_RapiAndes.txt": "cd7b6df34dd601ef4f4ea18dccea72a411995ff23fb00d7a39eb725267cb6ce0",
+    "base_conocimiento\\02_Manual_del_Repartidor.txt": "97ba413f39cc6b2baecf414f22f83733ce21984f7cdcba03b48692813a452c16",
+    "datos_mapa\\fichas_restaurantes_centro_norte.txt": "f889a89824ff94a275dd19431e8055993e77fa86261aa1aa499d29c4dfa3f3cc",
+    "datos_mapa\\grafo_rapiandes_drive.graphml": "256c34d4944dfe994900b3765a64e020f2df493b5f559997668cdc6a33853ee4",
+    "imagenes\\comanda_RA-2041.png": "f4802ee4b74b1a506bd789fe9c1ae01985bffdd15a587964a664ea64c9e65bfb"
+  }
+}
