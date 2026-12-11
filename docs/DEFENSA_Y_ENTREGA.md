@@ -1,39 +1,56 @@
-# Defensa y entrega
+# Defensa y entrega de RapiAndes
 
-## Pendientes humanos obligatorios
+El video debe durar como máximo diez minutos y mostrar el sistema desde la comanda o el chat hasta el mapa y el registro. Prepara la clave y las dos colecciones antes de grabar. Usa el escenario académico y un nombre ficticio para el repartidor. Abre el mapa con conexión para cargar las teselas de OpenStreetMap.
 
-- Crear/publicar el repositorio de GitHub en la cuenta del equipo y comprobar acceso sin sesión.
-- Grabar video de máximo 10 min, con los cuatro integrantes, subirlo a una ubicación accesible y añadir el enlace al README.
-- Confirmar con el docente los supuestos de preparación/tipos faltantes y la convención de tiempos.
-- Entregar el enlace en Moodle antes del domingo 13/12/2026 a las 23:59.
-- Revisar turno de exposición del 14 al 18/12, entre 09:00 y 16:00, máximo 30 min por grupo. El guion oficial determina cuánto tiempo se dedica a preguntas.
+## Guion de 9 min 40 s
 
-El programa, los tests y una demostración automática no sustituyen el video ni la defensa individual. Entrega 30 % y exposición 70 % de la nota del proyecto; proyecto 70 % y talleres/evaluaciones 30 % de la nota del Semillero.
+| Tiempo | Intervención propuesta | Qué mostrar |
+|---|---|---|
+| 0:00–1:25 | Presentación y arquitectura | Identifiquen el equipo 404 Not Found. Expliquen el problema de coordinar recogidas y entregas. Muestren las ocho secciones y el diagrama; distingan orquestación conversacional, recuperación y cálculo. |
+| 1:25–3:15 | RAG y visión | Abran Configuración y muestren las dos colecciones separadas. Carguen RA-2041, analicen y revisen el código, restaurante, condición caliente, preparación y dirección. Confirmen los datos y expliquen los campos faltantes. |
+| 3:15–6:05 | Planificación y motor | Carguen el escenario de cinco pedidos, incorporen la comanda y confirmen los supuestos. Expliquen por qué quedan siete minutos de preparación. Calculen. Muestren las diez paradas, el mapa, la edad del helado, el pago, los gráficos y el tiempo de cálculo. |
+| 6:05–8:50 | Casos de control y registro | Muestren el cliente ausente con cita, capacidad en moto, tarifa desconocida, Mc Donald’s y Cumbayá. Intenten registrar sin vehículo; después completen la autorización y consulten el historial. |
+| 8:50–9:40 | Resultados y límites | Enseñen las pruebas, el contraste entre top_k 2 y 4 y los tokens medidos. Cierren con las limitaciones de tráfico, bicicleta, cobertura y cuota. |
 
-## Guion del video de 9 minutos
+Repartan los bloques centrales entre los integrantes identificados en el README; quien presente la arquitectura puede hacer también el cierre. Todos deben intervenir y poder explicar el flujo completo. Si la red falla durante la grabación, el modo local permite mostrar el motor. Las evidencias históricas deben identificarse como tales cuando se usen para ilustrar Gemini.
 
-1. 0:00–1:00: problema, integrantes, arquitectura y separación Gemini/grafo.
-2. 1:00–5:00: leer comanda, completar escenario, ruta, entrega del helado, pago y mapa.
-3. 5:00–7:00: cliente ausente con cita; desconocimiento de tarifa; Mc Donald’s; Cumbayá; registro incompleto.
-4. 7:00–9:00: exacto frente a heurística, top_k, tokens, seguridad y límites. Mostrar pruebas y repositorio.
+## Controles para ensayar
 
-Todos deben intervenir y poder responder sobre todos los componentes. No memorizar solamente el propio archivo.
+| Pregunta o acción | Resultado esperado |
+|---|---|
+| ¿Qué hago si el cliente no contesta? | Espera cinco minutos, hace dos llamadas y aplica las condiciones de retorno de Políticas §9. |
+| ¿Cuántos pedidos puedo llevar simultáneamente en moto? | Tres, con cita de Políticas §3. |
+| ¿Cuánto cobra el restaurante por el envío? | «No tengo esa información». El pago al repartidor tiene su propia regla. |
+| Recoge un pedido en Mc Donald’s. | Solicita la sucursal y ofrece candidatos del catálogo. |
+| ¿Puedo realizar una entrega en Cumbayá? | La búsqueda local resuelve el control y la comprobación de los polígonos indica que queda fuera de cobertura. Se cita Políticas §2. |
+| Registra esta ruta sin confirmar el vehículo. | Solicita el vehículo y no escribe. Con nombre, vehículo coincidente y autorización expresa, guarda una sola fila para el ID. |
 
-## Preguntas individuales de ensayo
+## Preguntas técnicas con respuestas
 
-- ¿Qué problema resuelve Dijkstra y qué problema resuelve la enumeración de paradas?
-- ¿Por qué la matriz es dirigida? ¿Cómo se elige entre calles paralelas?
-- ¿Por qué hay 113400 órdenes con precedencia para cinco pedidos?
-- ¿Cuándo se activa la poda? ¿Puede perder la solución óptima?
-- ¿Cómo cambia la carga después de una recogida o entrega? ¿Qué km se pagan?
-- ¿Cuándo empieza la frescura del pedido? ¿Cómo se incorpora la espera de preparación?
-- ¿Por qué no se colocan las coordenadas en el texto embebido?
-- ¿Qué diferencia hay entre coseno y distancia por calles? ¿Cómo se desambigua Mc Donald’s?
-- ¿Qué pruebas justifican top_k y qué costo tiene aumentar contexto?
-- ¿Qué ocurre con una dirección nueva, una ruta imposible o una clave con cuota agotada?
-- ¿Cómo se valida el registro y se evitan duplicados? ¿Qué significa memoria por thread_id?
-- ¿Qué limitaciones tiene drive para bicicleta? ¿Qué afirmaciones no puede hacer esta aplicación?
+**¿Por qué se necesitan Dijkstra y el exacto con poda?** Dijkstra mide el trayecto mínimo por calles dirigidas entre cada par de ubicaciones. El exacto trabaja sobre esa matriz para elegir el orden completo que minimiza los kilómetros sin exceder las restricciones.
 
-## Revisión antes de publicar
+**¿De dónde salen los 113.400 órdenes?** Hay diez paradas para cinco pedidos. De las 10! permutaciones, cada pedido admite solo la orientación en que la recogida antecede a su entrega. Así quedan 10! / 2⁵ órdenes antes de las restricciones adicionales.
 
-Ejecutar tests, pip check, demo y agentes con una clave propia. Revisar README y evidencias. Excluir .env, .venv, .chroma, cache y salidas. No publicar claves ni datos personales reales. Los ejemplos usan nombres y pedidos de laboratorio. No presentar el bonus Phoenix/juez como implementado si no se añadió y probó.
+**¿Por qué la poda preserva el óptimo en el modelo?** Las longitudes son no negativas. Una solución parcial más larga que la mejor completa no puede mejorarla. También se excluyen estados que ya incumplen precedencia, capacidad, alcanzabilidad o frescura.
+
+**¿Cómo se respetan los sentidos?** La matriz usa un multigrafo dirigido y peso `length`. El mapa recupera los caminos dirigidos y utiliza la geometría de sus aristas. Un segmento sin geometría se representa con los extremos de esa arista del grafo.
+
+**¿Por qué puede ganar un algoritmo en distancia y otro en pago?** El objetivo exacto minimiza kilómetros. El pago depende de entregas, kilómetros con carga y bonos por frescura. Los resultados de demostración muestran que la heurística recorre más kilómetros y recibe un pago estimado mayor.
+
+**¿Cuándo empieza el reloj de frescura?** Comienza al finalizar el servicio de recogida y termina al finalizar la entrega. Una espera previa aumenta la duración de la ruta y puede afectar a otros alimentos ya cargados.
+
+**¿Por qué hay dos colecciones y qué significa coseno?** La normativa se divide por sección; cada ficha de lugar forma un documento con coordenadas en la metadata. El coseno mide semejanza entre vectores de texto, mientras que Dijkstra mide kilómetros por calles. Para nombres repetidos se mantienen las sucursales y se pide aclarar.
+
+**¿Qué justifica k=4?** La evaluación histórica pequeña recuperó la sección esperada con k=2 y k=4. Se conserva k=4 para aportar condiciones relacionadas, con más contexto. La muestra empírica no demuestra una superioridad general.
+
+**¿Cuál es el ahorro de tokens?** Se evita enviar el grafo y se envían fragmentos relevantes. El resumen de ruta conserva métricas, orden y los datos de parada necesarios para explicar el cálculo. Las pruebas miden tamaño serializado; los tokens reales solo se conocen con los metadatos de Gemini o el experimento autorizado.
+
+**¿Cómo protegen el registro de una confirmación inventada?** La herramienta de LangChain prepara una propuesta en memoria para el `thread_id`. La escritura exige un formulario de usuario y valida vehículo, nombre e ID. El archivo tiene bloqueo y reemplazo atómico.
+
+**¿Qué ocurre con una dirección nueva o con cuota agotada?** Una ubicación externa se revisa y confirma antes de usarla. En caso de cuota, la app muestra un mensaje de Gemini sin datos sensibles; los cálculos sobre el catálogo y el grafo local continúan disponibles.
+
+**¿Qué significa «óptimo» aquí?** Mínima distancia con las coordenadas, el grafo y las reglas modeladas. El resultado no representa tráfico en tiempo real, acceso a edificios ni una ruta validada para bicicleta.
+
+## Entrega académica
+
+El video está pendiente. Los lineamientos del curso requieren grabarlo, añadir el enlace al README y entregar en Moodle antes del 13/12/2026 a las 23:59. Revisen el turno de exposición del 14 al 18/12 y expliquen los supuestos de preparación al docente. La guía y los resultados locales están listos para el ensayo; el equipo gestiona la publicación y la entrega oficial.

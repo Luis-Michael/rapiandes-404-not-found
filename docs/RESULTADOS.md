@@ -2,7 +2,7 @@
 
 ## Escenario de cinco pedidos
 
-Resultados calculados con el grafo entregado, las coordenadas verificadas y los supuestos de `datos_adicionales/escenario_demo.json`. Son estimaciones académicas, no mediciones de tráfico real.
+Resultados reproducidos con el grafo entregado, las coordenadas del catálogo y los supuestos de `datos_adicionales/escenario_demo.json`. El nuevo mapa utiliza las mismas distancias de la versión inicial.
 
 | Medida | Exacto con poda | Vecino más cercano por pares |
 |---|---:|---:|
@@ -10,26 +10,26 @@ Resultados calculados con el grafo entregado, las coordenadas verificadas y los 
 | Tiempo de operación | 65,296 min | 92,208 min |
 | Pago estimado | USD 12,69 | USD 16,66 |
 
-El exacto reduce 9,867 km (47,95 %) frente a esta heurística en este escenario. Esto no prueba que esa mejora se repita en otros pedidos. Minimiza distancia, no maximiza el pago: la heurística obtiene más bonos y kilómetros con carga, aunque recorre más distancia.
+El exacto reduce 9,867 km (47,95 %) frente a la heurística en este escenario. Minimiza la distancia; el pago se calcula después a partir de las entregas, los kilómetros con carga y los bonos.
 
-Orden exacto: R1 → E1 → R5 → R2 → E5 → R4 → R3 → E2 → E3 → E4. R significa recogida y E entrega. El pedido helado RA-2043 tarda 13,25 minutos entre finalizar su recogida y finalizar su entrega, dentro del límite de 20 minutos. Se exploran 7892 estados y se podan 3384; los tiempos de cálculo de cada repetición están en `evidencias/comparacion_rutas.json`.
+El orden exacto es **R1 → E1 → R5 → R2 → E5 → R4 → R3 → E2 → E3 → E4**. R es recogida y E es entrega. RA-2043, que es el postre helado, tarda 13,25 min desde el fin de la recogida hasta el fin de la entrega. Su límite es de 20 min. Los tiempos de cálculo dependen del equipo. Las repeticiones anteriores están en `evidencias/comparacion_rutas.json`.
 
-## Recuperación y tokens
+## Suite local
 
-En cuatro preguntas de normativa, tanto top_k=2 como top_k=4 recuperaron la sección esperada en los cuatro casos. Esta muestra pequeña no demuestra superioridad de k=4; se mantiene para disponer de más condiciones relacionadas, con mayor consumo de contexto.
+Las 34 pruebas pasaron con Python 3.13 en Windows, incluidas las 17 iniciales. Las regresiones nuevas cubren la navegación con estado, el cambio de clave, la comanda validada, la diferencia entre algoritmos, escapes del mapa, el registro concurrente, el historial y el rechazo sin autorización. Gemini se sustituye por un modelo simulado en la suite; LangChain, Chroma local, Folium y el grafo se ejecutan con sus implementaciones reales en las pruebas correspondientes.
 
-La búsqueda «la marisquería de la Amazonas» produjo candidatos que no justificaban identificar un restaurante único. La mitigación es pedir aclaración y conservar nombre, dirección y parroquia de los candidatos. Para Mc Donald’s se conservan las tres sucursales mediante nombres normalizados además de embeddings. El umbral de ambigüedad es experimental, no una probabilidad.
+Se inspeccionó una copia del índice persistente anterior. Las dos colecciones estaban vigentes, con 19 y 120 documentos respectivamente. Esta comprobación no utilizó Gemini.
 
-Gemini count_tokens midió 12626 tokens para todas las fichas, 3136046 para el GraphML y 224 para el contexto recuperado de cuatro fragmentos en una pregunta de normativa. Son entradas diferentes: ilustran por qué recuperar fragmentos y calcular el grafo con código; no son una comparación de calidad equivalente.
+El resumen de ruta utilizado por la herramienta ocupa menos del 40 % de la representación JSON compacta completa del escenario, medido en caracteres. Esta comparación no equivale a una medición de tokens ni de consumo en producción.
 
-## Flujo real con Gemini
+## Recuperación y tokens · evidencias históricas
 
-`evidencias/flujo_completo.json` documenta abstención ante información ausente, rechazo geométrico de Cumbayá, lectura de la comanda, búsqueda de restaurantes y direcciones, cálculo y registro explícito como Repartidor Demo. El flujo completo usó 14 llamadas, 49336 tokens de entrada y 2085 de salida. Con las tarifas de referencia configuradas equivale a USD 0,0057676; no es una factura ni incluye indexación.
+En las cuatro preguntas de la prueba de normativa, k=2 y k=4 recuperaron la sección esperada. Se mantuvo k=4 para disponer de condiciones relacionadas. La búsqueda «la marisquería de la Amazonas» produjo candidatos que no justificaban identificar un restaurante único. Mc Donald’s devolvió tres sucursales tras combinar la recuperación semántica y la normalización de nombres.
 
-La traza conserva un intento de cálculo rechazado por nombres de puntos ausentes y la corrección posterior del agente. La validación Pydantic impidió ejecutar datos incompletos; no se borró el error para aparentar una ejecución perfecta. Las evidencias de integración inicial también conservan los fallos que motivaron normalizar direcciones y devolver la abstención normativa sin una paráfrasis adicional.
+La evidencia histórica de Gemini count_tokens indica 12.626 tokens para todas las fichas, 3.136.046 para el GraphML y 224 para cuatro fragmentos de una pregunta. Son entradas distintas. Los experimentos actuales de Gemini solo envían fragmentos y el resumen de ruta para contar tokens.
 
-## Pruebas y límites
+## Integración con Gemini
 
-17 pruebas automáticas aprobadas: optimizador frente a enumeración independiente, restricciones, horarios, registro, coordenadas y planificación desde Streamlit. El mapa se revisó en la interfaz con sus diez paradas. La prueba de inyección directa fue rechazada; un caso no demuestra inmunidad a todos los ataques.
+`evidencias/flujo_completo.json` documenta una ejecución anterior del proyecto con Gemini y la arquitectura anterior de registro. Registró 14 llamadas, 49.336 tokens de entrada y 2.085 de salida. Con las tarifas orientativas del proyecto equivalía a USD 0,0057676 sin indexación. Las cifras son históricas. Los verificadores actuales guardan sus resultados por separado en `salidas/verificaciones/`.
 
-Reproducir las pruebas con los comandos del README. El video con los cuatro integrantes y la publicación pública siguen siendo requisitos de entrega independientes de estas validaciones.
+Está pendiente ejecutar la versión remodelada con Gemini real, incluida la lectura de RA-2041, la calidad de las citas y de la búsqueda semántica, el flujo multiherramienta y la comparación del consumo. Los comandos están en el README y deben usarse cuando se autorice cuota.

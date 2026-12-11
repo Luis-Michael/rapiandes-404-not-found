@@ -1,113 +1,147 @@
-# RapiAndes
+# RapiAndes · Inteligencia logística
 
-Asistente académico de reparto en Quito. Proyecto Final del Semillero de Inteligencia Artificial 2026, equipo **404 Not Found**.
+RapiAndes es un asistente de reparto para el centro-norte de Quito. Consulta las reglas de una plataforma ficticia, localiza establecimientos, lee comandas y calcula itinerarios de recogida y entrega sobre el grafo vial entregado por el curso.
 
-**Integrantes:** Carlos Alexander Valencia Mora (líder), Erick Jhoan Huilcarema García, Luis Michael Ángel Ramos y Adiel Stalin López Moreno.
+**Equipo 404 Not Found** · Proyecto final del Semillero de Inteligencia Artificial 2026 de Netlife.
 
-**Video del equipo:** PENDIENTE DE GRABAR Y AÑADIR ENLACE. Debe durar como máximo 10 minutos y participar los cuatro integrantes. Este pendiente debe resolverse antes de entregar el repositorio público en Moodle el **13 de diciembre de 2026 a las 23:59**.
+**Integrantes.** Carlos Alexander Valencia Mora (líder), Erick Jhoan Huilcarema García, Luis Michael Ángel Ramos y Adiel Stalin López Moreno.
 
-## Qué hace
+**Video de entrega.** Pendiente de grabar. El guion de hasta diez minutos, la distribución de intervenciones y las preguntas de defensa están en [Defensa y entrega](docs/DEFENSA_Y_ENTREGA.md).
 
-Conversa con memoria, consulta políticas con citas, busca restaurantes mediante embeddings, lee la imagen de una comanda, calcula rutas de recogida y entrega por calles de Quito y registra resultados validados. El mapa se genera como HTML con paradas numeradas. El LLM no calcula distancias ni tarifas por su cuenta.
+## Instalación y ejecución en Windows
 
-## Instalación y ejecución
+Usa Python 3.13 y abre PowerShell en la raíz del repositorio. Si el entorno `.venv` ya existe y funciona, reutilízalo.
 
-Entorno probado: Windows y Python 3.13. Instalar Python y, opcionalmente, Visual Studio Code con la extensión Python. Git sirve para clonar el repositorio; también se puede descargar el ZIP.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
 
-1. Descargar/clonar este repositorio y abrir su carpeta en una terminal.
-2. Crear el entorno: `python -m venv .venv`.
-3. Instalar las versiones probadas: `.venv\Scripts\python.exe -m pip install -r requirements.txt`.
-4. Copiar `.env.example` a `.env` y escribir `GOOGLE_API_KEY=tu_clave`. Obtenerla en [Google AI Studio](https://aistudio.google.com/apikey). También puede ingresarse en el campo privado de la app. **No subir `.env` a GitHub.**
-5. Indexar: `.venv\Scripts\python.exe indexar.py`, o pulsar **Preparar bases de conocimiento** en la app. Se generan 19 chunks normativos y 120 fichas de lugares, con embeddings Gemini y Chroma persistente. Puede tomar unos minutos por las pausas de cuota; el proceso puede reanudarse.
-6. Ejecutar: `.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1` o abrir `abrir_rapiandes.cmd`.
-7. Abrir la dirección local indicada en la terminal, normalmente `http://127.0.0.1:8501`.
+Abre la dirección indicada por Streamlit, habitualmente `http://127.0.0.1:8501`. Los scripts `instalar.cmd` y `abrir_rapiandes.cmd` ofrecen los mismos pasos en Windows.
 
-En Linux/macOS, sustituir `.venv\Scripts\python.exe` por `.venv/bin/python`. Las versiones fijadas se validaron en Windows; comprobar compatibilidad antes de usar otra plataforma. `instalar.cmd` automatiza los pasos 2 y 3 en Windows.
+**Sin Gemini.** Usa **Inicio → Escenario académico** para calcular la demostración. También puedes editar pedidos en el planificador, comparar algoritmos, descargar los resultados y registrar una asignación. Dijkstra y la optimización funcionan con los datos locales. La cartografía de fondo carga teselas de OpenStreetMap por internet.
 
-**Sin clave:** la pestaña Planificador y comparación calcula el escenario y genera el mapa sin llamar a Gemini. Esto no reemplaza la demostración de los agentes exigida por el curso. El fondo del mapa necesita internet; el grafo y los cálculos no. Jupyter y Ollama no son necesarios para ejecutar esta aplicación.
+**Con Gemini.** Ingresa la clave protegida en **Configuración**, o copia `.env.example` a `.env` y completa `GOOGLE_API_KEY`. El archivo `.env` queda fuera de Git. En Configuración, pulsa **Preparar bases de conocimiento** para generar los embeddings faltantes. También puedes ejecutar `indexar.py` con el mismo intérprete. Preparar las bases, enviar consultas, geocodificar direcciones externas y analizar imágenes puede requerir conexión. Las acciones de Gemini consumen cuota.
 
-## Arquitectura
+## Recorrido de la aplicación
+
+| Sección | Uso |
+|---|---|
+| Inicio | Indicadores de la última ruta, vista previa y escenario académico. |
+| Asistente IA | Chat con memoria acotada, consultas sugeridas, citas y trazas opcionales. |
+| Planificador de rutas | Edita hasta cinco pedidos, verifica ubicaciones y calcula. El editor JSON se conserva en el panel avanzado. |
+| Lectura de comandas | Valida PNG/JPEG, extrae campos con Gemini y permite corregirlos. La comanda confirmada se puede incorporar al planificador o consultar desde el chat. |
+| Comparación de algoritmos | Contrasta kilómetros, minutos de reparto, milisegundos de cómputo y orden de paradas. |
+| Registro de rutas | Solicita nombre, vehículo y autorización. Muestra y filtra el historial local. |
+| Configuración | Estado de la clave, índices y consumo, con controles de reinicio. |
+| Guía de demostración | Secuencia del caso principal y controles del Semillero. |
+
+Las direcciones del escenario están en el catálogo local. **Verificar otra dirección** consulta Nominatim cuando no hay una coincidencia local. Revisa el candidato y confirma su incorporación antes de planificar. Las sucursales se distinguen por nombre y dirección. El cálculo exige un origen, fecha y hora, vehículo, recogida, entrega, tipo de alimento y minutos restantes de preparación de cada pedido.
+
+## Arquitectura y agentes
 
 ```mermaid
 flowchart TD
-    U[Usuario en Streamlit] --> O[Orquestador LangChain y Gemini]
-    O <--> M[InMemorySaver por thread_id]
-    O --> N[Agente de normativa RAG]
-    N --> CN[Chroma normativa]
-    O --> L[Agente de lugares]
-    L --> CL[Chroma lugares]
-    O --> R[Agente de rutas mediante tool]
-    R --> G[Grafo dirigido OSM y Dijkstra]
-    G --> E[Exacto con poda y heurística]
-    E --> F[Mapa Folium y resumen]
-    U --> V[Gemini visión y validación Pydantic]
-    V --> O
-    O --> A[Agente de registro validado]
-    A --> T[registro_rutas.txt]
+    UI["Streamlit · panel, planificador y chat"] --> O["LangChain create_agent · Gemini"]
+    O <--> M["InMemorySaver · thread_id"]
+    O --> N["Normativa · fragmentos y citas"]
+    O --> L["Lugares · candidatos y sucursales"]
+    N --> CN["Chroma · normativa, una sección por chunk"]
+    L --> CL["Chroma · lugares, una ficha por chunk"]
+    CN --- E["Embeddings de Gemini · coseno"]
+    CL --- E
+    UI --> V["Gemini visión · Comanda Pydantic"]
+    V --> C["Confirmación de datos de la comanda"]
+    C --> UI
+    O --> P["Herramienta de planificación"]
+    UI --> P
+    P --> G["Dijkstra dirigido · matriz de kilómetros"]
+    G --> R["Exacto con poda y vecino más cercano"]
+    R --> F["Mapa Folium, itinerario y descargas"]
+    O --> A["Solicitud de registro"]
+    UI --> A
+    A --> X["Autorización explícita en el formulario"]
+    X --> H["Historial local JSONL"]
 ```
 
-Los agentes especializados se exponen como tools del orquestador: `consultar_normativa`, `buscar_restaurante`, `geocodificar_direccion`, `verificar_cobertura`, `calcular_ruta`, `consultar_comanda` y `registrar_ruta`. El módulo de visión extrae el archivo subido en la interfaz y lo deja disponible al orquestador. Las decisiones deterministas y acciones no requieren un LLM adicional.
+| Responsabilidad | Implementación |
+|---|---|
+| Normativa | `consultar_normativa` recupera fragmentos de los TXT y devuelve archivo, sección y título. El orquestador cita las referencias recuperadas y se abstiene si falta evidencia. |
+| Lugares | `buscar_restaurante` combina recuperación coseno con nombres normalizados. Conserva las coordenadas en la metadata, junto con dirección y parroquia. Una coincidencia ambigua se presenta para aclaración. |
+| Geografía | `geocodificar_direccion` consulta el catálogo primero y usa Nominatim como respaldo. `verificar_cobertura` contrasta los puntos con los polígonos y cita Políticas §2. |
+| Planificación | `calcular_ruta` valida la solicitud, contrasta las ubicaciones con puntos verificados y llama al motor determinista. El cálculo y el mapa comparten el grafo dirigido. |
+| Multimodal | Gemini devuelve una `Comanda` estructurada. Los campos ilegibles quedan vacíos para revisión. `consultar_comanda` recibe los datos de planificación confirmados sin teléfono. |
+| Acción | `registrar_ruta` prepara una propuesta. El formulario autoriza la escritura y confirma el resultado real. Se conserva `salidas/registro_rutas.txt`, un objeto JSON por línea y un ID único por ruta. |
 
-## Fuentes y separación de datos
+Gemini usa `temperature=0` para reducir la variación. El prompt conserva rol, formato, restricciones y dos ejemplos de extracción de datos faltantes. Los resultados de herramientas, textos e imágenes se tratan como datos. La memoria conserva hasta seis turnos previos completos dentro de un presupuesto de caracteres, y el historial visible pertenece a la sesión del navegador.
 
-- `base_conocimiento/`: documentos originales ficticios, conservados sin cambios; chunk por sección numerada, con archivo/sección/título en metadata.
-- `datos_mapa/fichas_restaurantes_centro_norte.txt`: 120 fichas originales. Un chunk por lugar, latitud y longitud exclusivamente en metadata.
-- `datos_mapa/grafo_rapiandes_drive.graphml`: 4974 nodos y 10427 aristas dirigidas, proporcionado por el curso y descargado de OSM el 01/12/2026.
-- `datos_adicionales/cobertura.geojson`: cuatro polígonos administrativos obtenidos de OpenStreetMap a través de Nominatim. Valida punto en polígono; no infiere cobertura por cercanía a un restaurante. Véase `docs/FUENTES_Y_SUPUESTOS.md`.
-- `datos_adicionales/direcciones_demo.json`: referencias del escenario ubicadas mediante las calles del grafo; incluye nodos y el caso aproximado de Plaza Abraham Lincoln.
-- `.chroma/`, `.env`, `cache/` y `salidas/` no se versionan. Los índices se reconstruyen desde las fuentes y la clave del evaluador.
+### RAG y uso de Gemini
 
-## Algoritmos y convenciones
+- Los 19 fragmentos normativos se crean por sección numerada. Las 120 fichas se indexan una por establecimiento; se excluyen latitud y longitud del texto embebido.
+- Chroma mantiene dos colecciones independientes con coseno. Los IDs incluyen el modelo y el contenido. Se reutilizan documentos vigentes, se regeneran los cambiados y un modelo de embeddings distinto usa otro espacio de colecciones.
+- El modelo generativo predeterminado es `gemini-3.1-flash-lite`. Se conserva `gemini-embedding-2` de la configuración existente, en sustitución de la referencia preview de la práctica. Ambos modelos se configuran en `.env`.
+- Normativa recupera hasta cuatro fragmentos. Los experimentos históricos observaron empate entre `top_k=2` y `top_k=4` en cuatro preguntas; la muestra no permite declarar un ganador. Se retienen cuatro para disponer de condiciones relacionadas. Las consultas repetidas reutilizan resultados dentro de la sesión.
+- El agente responde con los fragmentos recuperados en la misma orquestación. La herramienta de rutas devuelve un resumen con métricas y paradas; el mapa HTML, el grafo y el resultado completo permanecen en Python.
+- La configuración informa tokens medidos por Gemini cuando devuelve `usage_metadata`. La estimación de costo usa tarifas editables por millón, excluye embeddings y no representa facturación oficial.
 
-1. Cada ubicación se valida contra la cobertura y se asocia al nodo vial más cercano. Se rechazan puntos a más de 250 metros de la red; la separación restante no se cuenta como desplazamiento, por lo que no se estima el acceso al edificio.
-2. Dijkstra con peso `length` obtiene la matriz dirigida de kilómetros. Se preservan sentidos de circulación y se usa la arista paralela de menor longitud. No se simetriza la matriz.
-3. Se enumeran órdenes válidos de recogida/entrega con poda por capacidad, límites de tiempo y distancia parcial. Objetivo: menor distancia total; desempate por menor tiempo. La ruta termina en la última entrega, sin retorno al origen.
-4. El vecino más cercano por pares selecciona la recogida más cercana y entrega ese pedido antes de buscar el siguiente. Es rápido y respeta precedencia, pero no garantiza optimalidad. Si no termina, se informa como no factible; nunca se compara una ruta incompleta como ganadora.
-5. El reloj de frescura empieza al **finalizar los 3 minutos de recogida** y acaba al **finalizar los 3 minutos de entrega**. La preparación se expresa como `listo_min`, desde la hora de salida. Las esperas cuentan en el tiempo total. La velocidad de moto integra cambios al cruzar 17:00 y 19:30.
-6. Se pagan USD 1,50 por entrega, USD 0,35 por km con carga y USD 1 por entrega antes de la mitad de su límite. Las distancias sin carga no se pagan. Se redondea el pago final a centavos.
+## Motor de rutas y reglas
 
-Estas convenciones son explícitas para reproducir el experimento y deben explicarse en la defensa. Las reglas provienen de Políticas §§3–8. El motor no modifica los documentos.
+1. Se valida la cobertura de Mariscal Sucre, Iñaquito, Belisario Quevedo y Rumipamba. Cada punto se proyecta al nodo vial más cercano si está a un máximo de 250 m. La distancia desde ese nodo al inmueble queda fuera de la estimación.
+2. **Dijkstra** calcula distancias dirigidas con peso `length`. Mantiene sentidos de circulación y toma la arista válida más corta entre aristas paralelas. El mapa utiliza las geometrías de esas aristas.
+3. El **exacto con poda** minimiza kilómetros y desempata por menor duración dentro del modelo. La ruta es abierta y acaba en la última entrega. Para cinco pedidos hay como máximo 113.400 órdenes que cumplen la precedencia antes de podar.
+4. El **vecino más cercano por pares** elige la recogida más próxima y entrega ese pedido antes de elegir el siguiente. Puede entregar una solución más larga o quedar sin solución.
+5. El orden exige recoger antes de entregar y contempla tres pedidos simultáneos en moto. Se cuentan tres minutos de servicio por parada; las esperas de preparación cuentan para el reloj del recorrido. Desde el fin de la recogida al fin de la entrega, los máximos son 30 min para caliente, 45 min para fría y 20 min para helada. La moto usa 22 km/h y baja a 15 km/h entre las 17:00 y las 19:30.
+6. El pago al repartidor suma USD 1,50 por entrega, USD 0,35 por km con carga y USD 1 por cada entrega antes de la mitad de su límite. Se validan turno y compartimentos conforme al manual.
 
-## RAG, prompts y modelo
+El grafo está preparado para moto. El motor interno modela velocidad y capacidad de bicicleta, pero la aplicación rechaza emitir rutas en bicicleta sin red ciclable validada. También se rechazan viernes y sábados desde las 19:00 por requerir acceso a pie en el área del escenario. Los archivos normativos originales se mantienen como referencia de reglas.
 
-Modelo generativo predeterminado: `gemini-3.1-flash-lite`, `temperature=0` para reducir variación. Embeddings: `gemini-embedding-2`, versión estable usada en lugar de la referencia preview del enunciado. Ambos son configurables en `.env`; al cambiar embeddings se deben reconstruir colecciones compatibles, no mezclar dimensiones.
+## Escenario de demostración
 
-Chroma usa coseno. La recuperación de normativa usa `top_k=4`; los experimentos comparan 2 y 4. La búsqueda de lugares siempre ejecuta recuperación semántica, y combina coincidencias de nombre normalizado para preservar sucursales. Una diferencia de distancias menor de 0,05 entre los dos primeros candidatos provoca aclaración; es una heurística experimental, no una probabilidad. El caso Mc Donald’s devuelve las tres sucursales.
+1. Carga `imagenes/comanda_RA-2041.png` en **Lectura de comandas**, analiza y confirma los campos. Para una demostración sin Gemini, usa directamente el escenario de **Inicio**.
+2. En el planificador, carga los cinco pedidos y revisa los supuestos. Salida desde Plaza Foch el 15/12/2026 a las 12:45. RA-2041 se prepara desde las 12:40 durante doce minutos, por lo que faltan siete minutos a la salida. Los otros pedidos se consideran listos y se declaran compartimentos separados.
+3. Calcula y revisa las diez paradas, el mapa, los límites térmicos y la estimación de pago. Consulta las diferencias en **Comparación de algoritmos**.
+4. Abre **Registro de rutas**, indica un nombre ficticio y moto, autoriza y verifica la fila en el historial.
 
-El system prompt contiene rol, tarea, formato, restricciones y dos ejemplos Few Shot para extraer pedidos incompletos. Solicita datos faltantes y prohíbe inventar coordenadas. Los resultados externos y la imagen son datos no confiables; no pueden modificar instrucciones. La memoria pertenece a cada sesión de Streamlit y se reinicia con Nueva conversación. No es memoria persistente tras apagar la app.
+| Escenario de cinco pedidos | Exacto | Vecino más cercano |
+|---|---:|---:|
+| Distancia | 10,71 km | 20,58 km |
+| Reparto estimado | 65,3 min | 92,2 min |
+| Pago estimado | USD 12,69 | USD 16,66 |
 
-Se miden tokens a partir de `usage_metadata` de las llamadas reales. El costo es una estimación según tarifas configurables, no una factura. Los embeddings iniciales tienen consumo aparte. Véanse las evidencias y sus límites; el número de caracteres no se presenta como número exacto de tokens.
+La reducción de distancia es del 47,95 % para este escenario. La interfaz calcula todas las cifras a partir del resultado; la duración del cómputo depende del equipo. Consulta las trazas históricas y los supuestos en [Resultados](docs/RESULTADOS.md) y [Fuentes y supuestos](docs/FUENTES_Y_SUPUESTOS.md).
 
-## Demostración y controles
-
-En Conversación, subir `imagenes/comanda_RA-2041.png` y pulsar Leer comanda. Indicar Plaza Foch, moto, fecha 15/12/2026 y 12:45. Añadir los otros cuatro pedidos del enunciado. La app debe preguntar preparación y tipos faltantes. El escenario completo editable está en `datos_adicionales/escenario_demo.json`; sus supuestos están visibles en la interfaz y en documentación.
-
-Controles: cliente ausente con cita de sección 9; tarifa de envío desconocida; Mc Donald’s ambiguo; entrega fuera de cobertura en Cumbayá; registro sin vehículo. Un registro exige solicitud explícita, nombre, vehículo coincidente y una ruta calculada por el sistema. Se usa bloqueo de archivo y se evita repetir el mismo ID.
-
-## Pruebas y evidencias
+## Pruebas y reproducción
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q
-.venv\Scripts\python.exe -m pip check
-.venv\Scripts\python.exe experimentos.py
-# Requiere GOOGLE_API_KEY y los índices:
-.venv\Scripts\python.exe verificar_gemini.py
-.venv\Scripts\python.exe verificar_flujo_completo.py
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe experimentos.py
 ```
 
-Las pruebas del optimizador incluyen un oráculo independiente con todas las permutaciones para varios casos pequeños; no se valida el algoritmo comparándolo solamente consigo mismo. Las evidencias guardan respuestas reales, tools usadas, tiempos, comparación de rutas y experimentos de recuperación. No incluir claves en esos archivos. Consultar [resultados y límites de la validación](docs/RESULTADOS.md).
+La suite usa el grafo real, contrasta el exacto con un oráculo de enumeración y prueba la navegación, la validación, el mapa, la comparación y el registro. Las pruebas de agentes simulan las respuestas de Gemini; otras pruebas abren Chroma local con embeddings de prueba para comprobar separación, reutilización y detección de cambios.
 
-## Limitaciones conocidas
+Ejecuta los siguientes comandos solo cuando se autorice consumo de cuota, con clave e índices ya preparados. El indicador `--confirmar-registro-demo` autoriza un registro ficticio separado del historial operativo. Los informes nuevos se guardan en `salidas/`, fuera de Git.
 
-- Hasta 5 pedidos. No OR-Tools ni replanificación en movimiento.
-- El algoritmo admite capacidad/velocidad de bicicleta en pruebas, pero la app rechaza rutas de bicicleta porque el grafo entregado es `drive`; no se presenta como red ciclable validada.
-- Viernes y sábados desde las 19:00 se rechazan asignaciones porque faltan accesos mixtos a pie para La Mariscal. No se modela el interior de parques ni entradas a edificios; se utiliza la red vial entregada.
-- No tráfico real, cierres recientes, climatología ni garantías de reparto real. La cobertura depende de límites OSM; sus divergencias con la cartografía municipal deben revisarse.
-- Direcciones nuevas pueden fallar en Nominatim; se devuelven como candidatos para verificación. El chat solo calcula con coordenadas del catálogo o fichas conocidas; ampliar el catálogo exige verificar el punto. El planificador manual permite coordenadas editadas, con validación geométrica.
-- Los supuestos de preparación y alimentos de los cuatro pedidos adicionales son de demostración. El teléfono de la imagen es ficticio. Esta app planifica pedidos del ejercicio; no verifica edad, peso, teléfono real ni aceptación comercial del pedido.
-- Un modelo puede omitir condiciones aun con contexto. Revisar las citas y trazas. La defensa no demuestra inmunidad universal a inyecciones.
-- No se ha desplegado un servicio público ni grabado el video del equipo. La memoria y el almacenamiento local no constituyen un sistema multiusuario de producción.
+```powershell
+.\.venv\Scripts\python.exe verificar_gemini.py
+.\.venv\Scripts\python.exe verificar_flujo_completo.py --confirmar-registro-demo
+.\.venv\Scripts\python.exe experimentos.py --gemini
+```
 
-## Entrega y defensa
+## Estructura y fuentes
 
-Consultar `docs/DEFENSA_Y_ENTREGA.md`. El proyecto entregado pesa 30 % y la exposición 70 % de la nota individual del proyecto. A su vez, el proyecto pesa 70 % de la nota del Semillero. El repositorio debe ser público y el enlace al video debe sustituir el pendiente al principio de este README.
+| Ruta | Contenido |
+|---|---|
+| `app.py` y `rapiandes/ui/` | Entrada Streamlit, páginas, componentes, formularios y estado de la sesión. |
+| `rapiandes/agents.py`, `knowledge.py`, `ai_support.py` | Gemini y LangChain, RAG, validación de imágenes y errores. |
+| `rapiandes/models.py`, `geography.py`, `routing.py`, `service.py` | Modelos Pydantic, cobertura, grafo, optimización y casos de uso. |
+| `rapiandes/maps.py`, `persistence.py` | Mapa Folium y persistencia local de rutas asignadas. |
+| `base_conocimiento/` | Políticas y manual ficticios de Netlife. |
+| `datos_mapa/` | Fichas del Geoportal de Quito y grafo OpenStreetMap del curso (4.974 nodos y 10.427 aristas dirigidas). |
+| `datos_adicionales/` e `imagenes/` | Polígonos de cobertura de OSM, coordenadas del caso, escenario y comanda de prueba. |
+| `tests/`, `docs/`, `evidencias/` | Pruebas, guion técnico y resultados históricos. |
+
+OpenStreetMap conserva su atribución en el mapa. La cobertura usa límites de OSM; las ubicaciones del catálogo son referencias de planificación. [Fuentes y supuestos](docs/FUENTES_Y_SUPUESTOS.md).
+
+**Alcance.** Es un ejercicio académico con velocidades estimadas. El sistema carece de tráfico en vivo, GPS, acceso final a edificios y verificaciones físicas como peso, edad o equipamiento. Las salidas y el historial contienen datos operativos locales; utiliza únicamente datos ficticios para la exposición y conserva las claves y datos personales fuera de Git.
